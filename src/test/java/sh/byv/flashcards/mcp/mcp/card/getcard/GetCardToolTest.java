@@ -37,5 +37,7 @@ class GetCardToolTest {
         assertEquals(card.getId(), response.id());
         assertEquals("Q", response.front());
         assertEquals("A", response.back());
+        assertEquals(card.getState(), response.state());
+        assertEquals(card.getDueDate(), response.dueDate());
     }
 }

@@ -7,13 +7,14 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 
-public record ListDecksResponse(List<Item> decks) {
+public record ListDecksResponse(int size, List<Item> decks) {
 
     public static ListDecksResponse from(final List<DeckEntity> decks, final Map<Long, DeckCardCount> cardCounts) {
-        return new ListDecksResponse(decks.stream()
+        final var items = decks.stream()
                 .map(deck -> Item.from(deck, cardCounts.getOrDefault(deck.getId(),
                         new DeckCardCount(deck.getId(), 0L, 0L))))
-                .toList());
+                .toList();
+        return new ListDecksResponse(items.size(), items);
     }
 
     public record Item(long id, String name, long cardCount, long dueCards, OffsetDateTime createdAt,
