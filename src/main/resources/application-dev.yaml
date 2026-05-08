@@ -14,8 +14,8 @@ quarkus:
       origins: http://localhost:6274
   oidc:
     auth-server-url: http://localhost:8001/realms/flashcards
-    client-id: flashcards-service
+    client-id: flashcards-mcp
     credentials:
-      secret: flashcards-service
+      secret: flashcards-mcp
     resource-metadata:
       force-https-scheme: false

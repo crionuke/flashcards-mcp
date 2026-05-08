@@ -544,7 +544,7 @@
     "optionalClientScopes" : [ "address", "phone", "organization", "offline_access", "microprofile-jwt" ]
   }, {
     "id" : "36a6124c-fd77-4a79-9979-fbf97aff5dde",
-    "clientId" : "flashcards-starter",
+    "clientId" : "flashcards-mcp",
     "name" : "",
     "description" : "",
     "rootUrl" : "",
@@ -554,7 +554,7 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "secret" : "flashcards-starter",
+    "secret" : "flashcards-mcp",
     "redirectUris" : [ "/*" ],
     "webOrigins" : [ "/*" ],
     "notBefore" : 0,
