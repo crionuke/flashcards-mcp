@@ -37,6 +37,7 @@ class ListDecksToolTest {
         final var response = listDecksTool.execute(userId);
 
         assertNotNull(response);
+        assertEquals(2, response.size());
         assertEquals(2, response.decks().size());
         final var itemA = response.decks().stream()
                 .filter(d -> d.name().equals("Deck A")).findFirst().orElseThrow();
@@ -58,6 +59,7 @@ class ListDecksToolTest {
 
         final var response = listDecksTool.execute(userId);
 
+        assertEquals(1, response.size());
         assertEquals(1, response.decks().size());
         assertTrue(response.decks().stream().allMatch(d -> d.name().equals("Mine")));
         assertEquals(1L, response.decks().get(0).cardCount());
