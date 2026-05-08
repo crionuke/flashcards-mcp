@@ -41,8 +41,8 @@ class CardRepository implements PanacheRepository<CardEntity> {
         for (var i = 0; i < tokens.size(); i++) {
             final var key = "tok" + i;
             hql.append(" and (lower(c.front) like :").append(key)
-                    .append(" escape '\\\\' or lower(c.back) like :").append(key)
-                    .append(" escape '\\\\')");
+                    .append(" escape '\\' or lower(c.back) like :").append(key)
+                    .append(" escape '\\')");
             params.put(key, "%" + escapeForLike(tokens.get(i).toLowerCase(Locale.ROOT)) + "%");
         }
         hql.append(" order by c.createdAt desc, c.id desc");
@@ -50,8 +50,8 @@ class CardRepository implements PanacheRepository<CardEntity> {
     }
 
     private static String escapeForLike(final String input) {
-        return input.replace("\\\\", "\\\\\\\\")
-                .replace("%", "\\\\%")
-                .replace("_", "\\\\_");
+        return input.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
     }
 }
