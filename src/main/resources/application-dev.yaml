@@ -1,0 +1,21 @@
+quarkus:
+  hibernate-orm:
+    log:
+      sql: true
+      format-sql: false
+  datasource:
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/flashcards
+    username: flashcards
+    password: flashcards
+  http:
+    cors:
+      enabled: true
+      origins: http://localhost:6274
+  oidc:
+    auth-server-url: http://localhost:8001/realms/starters
+    client-id: flashcards-service
+    credentials:
+      secret: flashcards-service
+    resource-metadata:
+      force-https-scheme: false

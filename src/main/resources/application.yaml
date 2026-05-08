@@ -1,0 +1,54 @@
+quarkus:
+  application:
+    name: flashcards
+  package:
+    jar:
+      type: fast-jar
+  container-image:
+    registry: ghcr.io
+    group: crionuke
+    name: flashcards-mcp
+    tag: latest
+    additional-tags: ${quarkus.application.version}
+    build: true
+  log:
+    file:
+      enable: false
+      path: flashcards-mcp.log
+    console:
+      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%X{mdcId}] [%X{userId}] [%c{2.}] (%t) %s%e%n"
+    category:
+      "sh.byv.flashcards.mcp":
+        level: INFO
+  datasource:
+    db-kind: postgresql
+  hibernate-orm:
+    database:
+      generation: none
+  flyway:
+    migrate-at-start: true
+  mcp:
+    server:
+      sse:
+        root-path: /mcp
+  http:
+    auth:
+      permission:
+        authenticated:
+          paths: /mcp/*
+          policy: authenticated
+  oidc:
+    token:
+      audience: flashcards-starter
+    resource-metadata:
+      enabled: true
+
+flashcards:
+  fsrs:
+    desired-retention: 0.9
+    learning-steps: 1m,10m
+    relearning-steps: 10m
+    initial-stability-again: 0.4
+    initial-stability-good: 2.4
+    initial-stability-easy: 5.8
+    initial-difficulty: 0.3
