@@ -1,4 +1,6 @@
 # Flashcards MCP server
 
-* Run testing environment locally: `docker compose up -d`
+## Useful scripts for local development
+
+* Run required dependencies locally: `docker compose up -d`
 * Run MCP Inspector: `npx @modelcontextprotocol/inspector`

@@ -34,24 +34,32 @@ public class DeckTools {
     private final ListDecksTool listDecksTool;
     private final GetDeckTool getDeckTool;
 
-    @Tool(description = "Create a new flashcard deck")
+    @Tool(description = "Create a new flashcard deck",
+            annotations = @Tool.Annotations(title = "Create Deck", destructiveHint = false,
+                    openWorldHint = false))
     CreateDeckResponse createDeck(@ToolArg(description = "Name of the deck")
                                   @NotBlank @Size(max = 255) final String name) {
         return createDeckTool.execute(securityService.getUserId(), name);
     }
 
-    @Tool(description = "List all flashcard decks")
+    @Tool(description = "List all flashcard decks",
+            annotations = @Tool.Annotations(title = "List Decks", readOnlyHint = true,
+                    destructiveHint = false, idempotentHint = true, openWorldHint = false))
     ListDecksResponse listDecks() {
         return listDecksTool.execute(securityService.getUserId());
     }
 
-    @Tool(description = "Get a flashcard deck by ID")
+    @Tool(description = "Get a flashcard deck by ID",
+            annotations = @Tool.Annotations(title = "Get Deck", readOnlyHint = true,
+                    destructiveHint = false, idempotentHint = true, openWorldHint = false))
     GetDeckResponse getDeck(@ToolArg(description = "ID of the deck")
                             @Positive final long deckId) {
         return getDeckTool.execute(securityService.getUserId(), deckId);
     }
 
-    @Tool(description = "Rename a flashcard deck")
+    @Tool(description = "Rename a flashcard deck",
+            annotations = @Tool.Annotations(title = "Update Deck", destructiveHint = false,
+                    idempotentHint = true, openWorldHint = false))
     UpdateDeckResponse updateDeck(@ToolArg(description = "ID of the deck")
                                   @Positive final long deckId,
                                   @ToolArg(description = "New name for the deck")
@@ -59,7 +67,9 @@ public class DeckTools {
         return updateDeckTool.execute(securityService.getUserId(), deckId, name);
     }
 
-    @Tool(description = "Delete a flashcard deck and all its cards")
+    @Tool(description = "Delete a flashcard deck and all its cards",
+            annotations = @Tool.Annotations(title = "Delete Deck", idempotentHint = true,
+                    openWorldHint = false))
     DeleteDeckResponse deleteDeck(@ToolArg(description = "ID of the deck")
                                   @Positive final long deckId) {
         return deleteDeckTool.execute(securityService.getUserId(), deckId);

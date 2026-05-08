@@ -28,13 +28,17 @@ public class ReviewTools {
     private final GetNextCardTool getNextCardTool;
     private final ReviewCardTool reviewCardTool;
 
-    @Tool(description = "Get the next flashcard due for review in a deck")
+    @Tool(description = "Get the next flashcard due for review in a deck",
+            annotations = @Tool.Annotations(title = "Get Next Card", readOnlyHint = true, destructiveHint = false,
+                    idempotentHint = true, openWorldHint = false))
     GetNextCardResponse getNextCard(@ToolArg(description = "ID of the deck")
                                     @Positive final long deckId) {
         return getNextCardTool.execute(securityService.getUserId(), deckId);
     }
 
-    @Tool(description = "Get the count of flashcards due for review in a deck")
+    @Tool(description = "Get the count of flashcards due for review in a deck",
+            annotations = @Tool.Annotations(title = "Get Due Card Count", readOnlyHint = true, destructiveHint = false,
+                    idempotentHint = true, openWorldHint = false))
     GetDueCardCountResponse getDueCardCount(@ToolArg(description = "ID of the deck")
                                             @Positive final long deckId) {
         return getDueCardCountTool.execute(securityService.getUserId(), deckId);
@@ -42,7 +46,8 @@ public class ReviewTools {
 
     @Tool(description = """
             Submit a flashcard review after the user's recall attempt.
-            Returns the next due card from the same deck.""")
+            Returns the next due card from the same deck.""", annotations = @Tool.Annotations(title = "Review Card",
+            destructiveHint = false, openWorldHint = false))
     ReviewCardResponse reviewCard(
             @ToolArg(description = "Card ID") @Positive final long cardId,
             @ToolArg(description = """
