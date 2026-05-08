@@ -1,4 +1,4 @@
-name: starters
+name: flashcards
 
 services:
   keycloak_postgres:
@@ -34,7 +34,7 @@ services:
     ports:
       - "8001:8080"
     volumes:
-      - ./starters-realm.json:/opt/keycloak/data/import/starters-realm.json:r
+      - ./flashcards-realm.json:/opt/keycloak/data/import/flashcards-realm.json:r
 
   flashcards_postgres:
     image: postgres:18.1

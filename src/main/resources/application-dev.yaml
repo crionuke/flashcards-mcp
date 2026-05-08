@@ -13,7 +13,7 @@ quarkus:
       enabled: true
       origins: http://localhost:6274
   oidc:
-    auth-server-url: http://localhost:8001/realms/starters
+    auth-server-url: http://localhost:8001/realms/flashcards
     client-id: flashcards-service
     credentials:
       secret: flashcards-service
