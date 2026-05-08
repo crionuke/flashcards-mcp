@@ -3,3 +3,6 @@ quarkus:
     log:
       sql: true
       format-sql: false
+  oidc:
+    token:
+      audience: flashcards-mcp

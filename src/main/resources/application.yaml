@@ -38,8 +38,6 @@ quarkus:
           paths: /mcp/*
           policy: authenticated
   oidc:
-    token:
-      audience: flashcards-mcp
     resource-metadata:
       enabled: true
 

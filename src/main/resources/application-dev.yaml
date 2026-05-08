@@ -13,6 +13,8 @@ quarkus:
       enabled: true
       origins: http://localhost:6274
   oidc:
+    token:
+      audience: flashcards-mcp
     auth-server-url: http://localhost:8001/realms/flashcards
     client-id: flashcards-mcp
     credentials:
