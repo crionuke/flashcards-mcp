@@ -39,7 +39,7 @@ quarkus:
           policy: authenticated
   oidc:
     token:
-      audience: flashcards-starter
+      audience: flashcards-mcp
     resource-metadata:
       enabled: true
 
