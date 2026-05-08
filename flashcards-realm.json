@@ -334,7 +334,7 @@
         "containerId" : "4eb2c3fe-83b6-432f-8326-de108792ebf9",
         "attributes" : { }
       } ],
-      "flashcards-starter" : [ ]
+      "flashcards-mcp" : [ ]
     }
   },
   "groups" : [ ],
@@ -624,7 +624,7 @@
     "nodeReRegistrationTimeout" : -1,
     "protocolMappers" : [ {
       "id" : "69441073-b008-4f4f-8fb1-5a63ada8bfc8",
-      "name" : "flashcards-starter-audience",
+      "name" : "flashcards-mcp-audience",
       "protocol" : "openid-connect",
       "protocolMapper" : "oidc-audience-mapper",
       "consentRequired" : false,
@@ -633,7 +633,7 @@
         "lightweight.claim" : "false",
         "introspection.token.claim" : "true",
         "access.token.claim" : "true",
-        "included.custom.audience" : "flashcards-starter",
+        "included.custom.audience" : "flashcards-mcp",
         "userinfo.token.claim" : "false"
       }
     } ],
