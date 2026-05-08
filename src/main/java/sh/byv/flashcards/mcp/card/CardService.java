@@ -24,7 +24,6 @@ import java.util.Optional;
 public class CardService {
 
     private static final int MAX_BATCH_SIZE = 1024;
-    private static final int SEARCH_MIN_QUERY_LENGTH = 2;
     private static final int SEARCH_MAX_TOKENS = 8;
     private static final int SEARCH_LIMIT = 100;
 
@@ -110,9 +109,6 @@ public class CardService {
             throw new BadRequestException("query must not be blank");
         }
         final var trimmed = query.trim();
-        if (trimmed.length() < SEARCH_MIN_QUERY_LENGTH) {
-            throw new BadRequestException("query must be at least " + SEARCH_MIN_QUERY_LENGTH + " characters");
-        }
         final var tokens = Arrays.stream(trimmed.split("\\s+"))
                 .filter(token -> !token.isEmpty())
                 .limit(SEARCH_MAX_TOKENS)

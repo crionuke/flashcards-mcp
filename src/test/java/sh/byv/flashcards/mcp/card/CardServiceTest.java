@@ -303,13 +303,6 @@ class CardServiceTest {
     }
 
     @Test
-    void search_tooShort() {
-        final var userId = UUID.randomUUID().toString();
-
-        assertThrows(BadRequestException.class, () -> cardService.search(userId, "a", null));
-    }
-
-    @Test
     void search_singleTokenMatchesFrontOrBack() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
