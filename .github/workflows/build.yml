@@ -33,8 +33,8 @@ jobs:
 
       - name: Build
         if: github.event_name != 'push'
-        run: ./mvnw -B package -DskipTests
+        run: ./mvnw -B package
 
-      - name: Build and push image
+      - name: Publish
         if: github.event_name == 'push'
-        run: ./mvnw -B package -DskipTests -Dquarkus.container-image.push=true
+        run: ./mvnw -B package -Dquarkus.container-image.push=true
