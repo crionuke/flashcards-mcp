@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.createdeck;
+package sh.byv.flashcards.mcp.mcp.deck.tool.createdeck;
 
 import sh.byv.flashcards.mcp.deck.DeckService;
 import jakarta.enterprise.context.ApplicationScoped;

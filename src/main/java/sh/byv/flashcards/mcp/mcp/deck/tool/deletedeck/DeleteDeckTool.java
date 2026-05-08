@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.deletedeck;
+package sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck;
 
 import sh.byv.flashcards.mcp.deck.DeckService;
 import jakarta.enterprise.context.ApplicationScoped;

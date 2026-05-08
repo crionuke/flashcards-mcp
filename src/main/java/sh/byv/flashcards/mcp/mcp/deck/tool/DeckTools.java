@@ -1,16 +1,16 @@
-package sh.byv.flashcards.mcp.mcp.deck;
+package sh.byv.flashcards.mcp.mcp.deck.tool;
 
 import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.getdeck.GetDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.getdeck.GetDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksTool;
-import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksResponse;
-import sh.byv.flashcards.mcp.mcp.deck.updatedeck.UpdateDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.updatedeck.UpdateDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.tool.getdeck.GetDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.tool.getdeck.GetDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksTool;
+import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksResponse;
+import sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck.UpdateDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck.UpdateDeckResponse;
 import sh.byv.flashcards.mcp.mdc.WithMdcId;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;

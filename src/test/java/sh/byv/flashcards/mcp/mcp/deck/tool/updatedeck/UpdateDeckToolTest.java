@@ -1,5 +1,6 @@
-package sh.byv.flashcards.mcp.mcp.deck.createdeck;
+package sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck;
 
+import sh.byv.flashcards.mcp.deck.DeckService;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -12,17 +13,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @QuarkusTest
 @Transactional
-class CreateDeckToolTest {
+class UpdateDeckToolTest {
 
     @Inject
-    CreateDeckTool createDeckTool;
+    UpdateDeckTool updateDeckTool;
+
+    @Inject
+    DeckService deckService;
 
     @Test
     void execute() {
         final var userId = UUID.randomUUID().toString();
-        final var response = createDeckTool.execute(userId, "My Deck");
+        final var deck = deckService.create(userId, "Old Name");
+
+        final var response = updateDeckTool.execute(userId, deck.getId(), "New Name");
 
         assertNotNull(response);
-        assertTrue(response.id() > 0);
+        assertTrue(response.updated());
     }
 }

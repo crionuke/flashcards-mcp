@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.listdecks;
+package sh.byv.flashcards.mcp.mcp.deck.tool.listdecks;
 
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.deck.DeckService;
