@@ -40,7 +40,7 @@ quarkus:
   oidc:
     resource-metadata:
       enabled: true
-      scopes: openid
+      scopes: openid,offline_access
 
 flashcards:
   fsrs:
