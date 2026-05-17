@@ -14,4 +14,5 @@ quarkus:
     credentials:
       secret: ${AUTH_CLIENT_SECRET}
     resource-metadata:
+      scopes: ${AUTH_RESOURCE_SCOPES}
       force-https-scheme: true
