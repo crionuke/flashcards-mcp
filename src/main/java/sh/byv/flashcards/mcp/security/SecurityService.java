@@ -21,10 +21,7 @@ public class SecurityService {
     }
 
     public String getUserEmail() {
-        if (identity.isAnonymous()) {
-            throw new UnauthorizedException("User not authenticated");
-        }
         final String email = jwt.getClaim("email");
-        return email != null ? email : "unknown";
+        return email != null ? email : getUserId();
     }
 }
