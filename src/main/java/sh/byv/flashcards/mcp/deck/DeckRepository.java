@@ -27,12 +27,4 @@ class DeckRepository implements PanacheRepository<DeckEntity> {
                 .project(DeckCardCount.class).stream()
                 .collect(Collectors.toMap(DeckCardCount::deckId, count -> count));
     }
-
-    DeckCardCount cardCountsForDeck(final String userId, final Long deckId, final OffsetDateTime now) {
-        return find("from DeckEntity d left join CardEntity c on c.deck = d "
-                        + "where d.userId = :userId and d.id = :deckId group by d.id",
-                Map.of("userId", userId, "deckId", deckId, "now", now))
-                .project(DeckCardCount.class)
-                .firstResult();
-    }
 }

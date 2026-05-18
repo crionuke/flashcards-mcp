@@ -31,15 +31,6 @@ public class CardService {
     private final DeckService deckService;
     private final FsrsService fsrsService;
 
-    public CardEntity create(final String userId, final Long deckId, final String front, final String back) {
-        final var deck = deckService.findByIdAndUserId(userId, deckId);
-        final var card = new CardEntity(deck, front, back);
-        cardRepository.persist(card);
-        deckService.markPopulated(deck);
-        log.info("Created card: {} in deck: {}", card.getId(), deckId);
-        return card;
-    }
-
     public List<CardEntity> createMany(final String userId, final Long deckId, final List<NewCard> cards) {
         if (cards.isEmpty()) {
             throw new BadRequestException("cards must not be empty");
@@ -68,15 +59,6 @@ public class CardService {
     public CardEntity findByIdAndUserId(final String userId, final Long id) {
         return cardRepository.findByIdAndUserId(userId, id)
                 .orElseThrow(() -> new NotFoundException("Card not found: " + id));
-    }
-
-    public CardEntity update(final String userId, final Long id, final String front, final String back) {
-        final var card = findByIdAndUserId(userId, id);
-        card.setFront(front);
-        card.setBack(back);
-        card.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
-        log.info("Updated card: {}", id);
-        return card;
     }
 
     public void deleteMany(final String userId, final List<Long> ids) {

@@ -2,11 +2,13 @@ package sh.byv.flashcards.mcp.mcp.card.searchcards;
 
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.deck.DeckService;
+import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,8 +32,9 @@ class SearchCardsToolTest {
     void execute() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Deck");
-        cardService.create(userId, deck.getId(), "Photosynthesis", "Plant process");
-        cardService.create(userId, deck.getId(), "Mitochondria", "Cell powerhouse");
+        cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Photosynthesis", "Plant process"),
+                        new NewCard("Mitochondria", "Cell powerhouse")));
 
         final var response = searchCardsTool.execute(userId, "photosynthesis", null);
 

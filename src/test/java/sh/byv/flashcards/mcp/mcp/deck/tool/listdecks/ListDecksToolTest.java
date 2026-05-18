@@ -2,11 +2,13 @@ package sh.byv.flashcards.mcp.mcp.deck.tool.listdecks;
 
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.deck.DeckService;
+import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,8 +33,8 @@ class ListDecksToolTest {
         final var userId = UUID.randomUUID().toString();
         final var deckA = deckService.create(userId, "Deck A");
         deckService.create(userId, "Deck B");
-        cardService.create(userId, deckA.getId(), "q1", "a1");
-        cardService.create(userId, deckA.getId(), "q2", "a2");
+        cardService.createMany(userId, deckA.getId(),
+                List.of(new NewCard("q1", "a1"), new NewCard("q2", "a2")));
 
         final var response = listDecksTool.execute(userId);
 
@@ -53,9 +55,9 @@ class ListDecksToolTest {
         final var otherUserId = UUID.randomUUID().toString();
         final var myDeck = deckService.create(userId, "Mine");
         final var otherDeck = deckService.create(otherUserId, "Theirs");
-        cardService.create(userId, myDeck.getId(), "q1", "a1");
-        cardService.create(otherUserId, otherDeck.getId(), "q2", "a2");
-        cardService.create(otherUserId, otherDeck.getId(), "q3", "a3");
+        cardService.createMany(userId, myDeck.getId(), List.of(new NewCard("q1", "a1")));
+        cardService.createMany(otherUserId, otherDeck.getId(),
+                List.of(new NewCard("q2", "a2"), new NewCard("q3", "a3")));
 
         final var response = listDecksTool.execute(userId);
 

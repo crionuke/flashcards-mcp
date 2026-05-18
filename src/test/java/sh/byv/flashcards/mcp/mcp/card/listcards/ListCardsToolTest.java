@@ -2,11 +2,13 @@ package sh.byv.flashcards.mcp.mcp.card.listcards;
 
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.deck.DeckService;
+import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,8 +32,10 @@ class ListCardsToolTest {
     void execute() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Deck");
-        final var card1 = cardService.create(userId, deck.getId(), "Q1", "A1");
-        final var card2 = cardService.create(userId, deck.getId(), "Q2", "A2");
+        final var created = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Q1", "A1"), new NewCard("Q2", "A2")));
+        final var card1 = created.get(0);
+        final var card2 = created.get(1);
 
         final var response = listCardsTool.execute(userId, deck.getId());
 

@@ -31,42 +31,11 @@ class CardServiceTest {
     CardService cardService;
 
     @Test
-    void createCard() {
-        final var userId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Test Deck");
-
-        final var card = cardService.create(userId, deck.getId(), "What is Java?", "A programming language");
-
-        assertNotNull(card.getId());
-        assertEquals(deck.getId(), card.getDeck().getId());
-        assertEquals("What is Java?", card.getFront());
-        assertEquals("A programming language", card.getBack());
-        assertEquals(CardState.NEW, card.getState());
-        assertEquals(0.0, card.getStability());
-        assertEquals(0.0, card.getDifficulty());
-        assertNull(card.getLastReviewedAt());
-        assertNotNull(card.getDueDate());
-        assertEquals(0, card.getStepIndex());
-        assertEquals(0, card.getLapses());
-        assertNotNull(deck.getLastPopulatedAt());
-    }
-
-    @Test
-    void createCard_wrongUser() {
-        final var userId = UUID.randomUUID().toString();
-        final var otherUserId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Test Deck");
-
-        assertThrows(NotFoundException.class,
-                () -> cardService.create(otherUserId, deck.getId(), "Front", "Back"));
-    }
-
-    @Test
     void findAllByDeckId() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Q1", "A1");
-        cardService.create(userId, deck.getId(), "Q2", "A2");
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q1", "A1")));
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q2", "A2")));
 
         final var cards = cardService.findAllByDeckId(userId, deck.getId());
 
@@ -78,7 +47,7 @@ class CardServiceTest {
         final var userId = UUID.randomUUID().toString();
         final var otherUserId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Q1", "A1");
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q1", "A1")));
 
         assertThrows(NotFoundException.class,
                 () -> cardService.findAllByDeckId(otherUserId, deck.getId()));
@@ -88,7 +57,7 @@ class CardServiceTest {
     void findByIdAndUserId() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var created = cardService.create(userId, deck.getId(), "Q", "A");
+        final var created = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         final var found = cardService.findByIdAndUserId(userId, created.getId());
 
@@ -101,23 +70,10 @@ class CardServiceTest {
         final var userId = UUID.randomUUID().toString();
         final var otherUserId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var created = cardService.create(userId, deck.getId(), "Q", "A");
+        final var created = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         assertThrows(NotFoundException.class,
                 () -> cardService.findByIdAndUserId(otherUserId, created.getId()));
-    }
-
-    @Test
-    void updateCard() {
-        final var userId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Test Deck");
-        final var created = cardService.create(userId, deck.getId(), "Old Q", "Old A");
-
-        final var updated = cardService.update(userId, created.getId(), "New Q", "New A");
-
-        assertEquals("New Q", updated.getFront());
-        assertEquals("New A", updated.getBack());
-        assertFalse(updated.getUpdatedAt().isBefore(created.getUpdatedAt()));
     }
 
     @Test
@@ -171,8 +127,10 @@ class CardServiceTest {
     void deleteMany() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var c1 = cardService.create(userId, deck.getId(), "Q1", "A1");
-        final var c2 = cardService.create(userId, deck.getId(), "Q2", "A2");
+        final var created = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Q1", "A1"), new NewCard("Q2", "A2")));
+        final var c1 = created.get(0);
+        final var c2 = created.get(1);
 
         cardService.deleteMany(userId, List.of(c1.getId(), c2.getId()));
 
@@ -184,7 +142,7 @@ class CardServiceTest {
     void deleteMany_dedupes() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         cardService.deleteMany(userId, List.of(card.getId(), card.getId()));
 
@@ -211,7 +169,7 @@ class CardServiceTest {
         final var userId = UUID.randomUUID().toString();
         final var otherUserId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         assertThrows(NotFoundException.class,
                 () -> cardService.deleteMany(otherUserId, List.of(card.getId())));
@@ -221,8 +179,8 @@ class CardServiceTest {
     void findNextDue() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Q1", "A1");
-        cardService.create(userId, deck.getId(), "Q2", "A2");
+        cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Q1", "A1"), new NewCard("Q2", "A2")));
 
         final var next = cardService.findNextDue(userId, deck.getId());
 
@@ -244,8 +202,8 @@ class CardServiceTest {
     void countDue() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Q1", "A1");
-        cardService.create(userId, deck.getId(), "Q2", "A2");
+        cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Q1", "A1"), new NewCard("Q2", "A2")));
 
         final var count = cardService.countDue(userId, deck.getId());
 
@@ -256,7 +214,7 @@ class CardServiceTest {
     void reviewCard() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
         final var originalDueDate = card.getDueDate();
         assertNull(deck.getLastReviewedAt());
 
@@ -272,7 +230,7 @@ class CardServiceTest {
     void reviewCard_again() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         final var reviewed = cardService.review(userId, card.getId(), Rating.AGAIN);
 
@@ -285,7 +243,7 @@ class CardServiceTest {
     void reviewCard_easy() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         final var reviewed = cardService.review(userId, card.getId(), Rating.EASY);
 
@@ -306,9 +264,11 @@ class CardServiceTest {
     void search_singleTokenMatchesFrontOrBack() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var inFront = cardService.create(userId, deck.getId(), "What is photosynthesis?", "A plant process");
-        final var inBack = cardService.create(userId, deck.getId(), "Plant biology basics", "Photosynthesis converts light");
-        cardService.create(userId, deck.getId(), "Unrelated", "Nothing here");
+        final var inFront = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("What is photosynthesis?", "A plant process"))).get(0);
+        final var inBack = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Plant biology basics", "Photosynthesis converts light"))).get(0);
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Unrelated", "Nothing here")));
 
         final var result = cardService.search(userId, "photosynthesis", null);
 
@@ -323,7 +283,7 @@ class CardServiceTest {
     void search_caseInsensitive() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Photosynthesis", "Process");
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Photosynthesis", "Process")));
 
         final var result = cardService.search(userId, "PHOTOSYNTHESIS", null);
 
@@ -334,9 +294,10 @@ class CardServiceTest {
     void search_multiTokenAnd() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var both = cardService.create(userId, deck.getId(), "Photosynthesis basics", "Uses chlorophyll");
-        cardService.create(userId, deck.getId(), "Photosynthesis only", "Plant process");
-        cardService.create(userId, deck.getId(), "Chlorophyll only", "Green pigment");
+        final var both = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Photosynthesis basics", "Uses chlorophyll"))).get(0);
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Photosynthesis only", "Plant process")));
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Chlorophyll only", "Green pigment")));
 
         final var result = cardService.search(userId, "photosynthesis chlorophyll", null);
 
@@ -349,8 +310,8 @@ class CardServiceTest {
         final var userId = UUID.randomUUID().toString();
         final var deck1 = deckService.create(userId, "Deck One");
         final var deck2 = deckService.create(userId, "Deck Two");
-        cardService.create(userId, deck1.getId(), "Photosynthesis in deck one", "A");
-        cardService.create(userId, deck2.getId(), "Photosynthesis in deck two", "B");
+        cardService.createMany(userId, deck1.getId(), List.of(new NewCard("Photosynthesis in deck one", "A")));
+        cardService.createMany(userId, deck2.getId(), List.of(new NewCard("Photosynthesis in deck two", "B")));
 
         final var result = cardService.search(userId, "photosynthesis", null);
 
@@ -362,8 +323,9 @@ class CardServiceTest {
         final var userId = UUID.randomUUID().toString();
         final var deck1 = deckService.create(userId, "Deck One");
         final var deck2 = deckService.create(userId, "Deck Two");
-        final var inDeck1 = cardService.create(userId, deck1.getId(), "Photosynthesis", "A");
-        cardService.create(userId, deck2.getId(), "Photosynthesis", "B");
+        final var inDeck1 = cardService.createMany(userId, deck1.getId(),
+                List.of(new NewCard("Photosynthesis", "A"))).get(0);
+        cardService.createMany(userId, deck2.getId(), List.of(new NewCard("Photosynthesis", "B")));
 
         final var result = cardService.search(userId, "photosynthesis", deck1.getId());
 
@@ -387,8 +349,8 @@ class CardServiceTest {
         final var otherUserId = UUID.randomUUID().toString();
         final var ownDeck = deckService.create(userId, "Mine");
         final var otherDeck = deckService.create(otherUserId, "Theirs");
-        cardService.create(userId, ownDeck.getId(), "Photosynthesis mine", "A");
-        cardService.create(otherUserId, otherDeck.getId(), "Photosynthesis theirs", "B");
+        cardService.createMany(userId, ownDeck.getId(), List.of(new NewCard("Photosynthesis mine", "A")));
+        cardService.createMany(otherUserId, otherDeck.getId(), List.of(new NewCard("Photosynthesis theirs", "B")));
 
         final var result = cardService.search(userId, "photosynthesis", null);
 
@@ -400,9 +362,9 @@ class CardServiceTest {
     void search_orderedByCreatedAtDesc() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var first = cardService.create(userId, deck.getId(), "match one", "A");
-        final var second = cardService.create(userId, deck.getId(), "match two", "B");
-        final var third = cardService.create(userId, deck.getId(), "match three", "C");
+        final var first = cardService.createMany(userId, deck.getId(), List.of(new NewCard("match one", "A"))).get(0);
+        final var second = cardService.createMany(userId, deck.getId(), List.of(new NewCard("match two", "B"))).get(0);
+        final var third = cardService.createMany(userId, deck.getId(), List.of(new NewCard("match three", "C"))).get(0);
 
         final var result = cardService.search(userId, "match", null);
 
@@ -416,8 +378,10 @@ class CardServiceTest {
     void search_truncationFlag() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        java.util.stream.IntStream.range(0, 101)
-                .forEach(i -> cardService.create(userId, deck.getId(), "match " + i, "A"));
+        final var cards = java.util.stream.IntStream.range(0, 101)
+                .mapToObj(i -> new NewCard("match " + i, "A"))
+                .toList();
+        cardService.createMany(userId, deck.getId(), cards);
 
         final var result = cardService.search(userId, "match", null);
 
@@ -429,8 +393,10 @@ class CardServiceTest {
     void search_noTruncationAtCap() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        java.util.stream.IntStream.range(0, 100)
-                .forEach(i -> cardService.create(userId, deck.getId(), "match " + i, "A"));
+        final var cards = java.util.stream.IntStream.range(0, 100)
+                .mapToObj(i -> new NewCard("match " + i, "A"))
+                .toList();
+        cardService.createMany(userId, deck.getId(), cards);
 
         final var result = cardService.search(userId, "match", null);
 
@@ -442,8 +408,9 @@ class CardServiceTest {
     void search_wildcardCharsAreLiteral() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var withPercent = cardService.create(userId, deck.getId(), "Score is 100%", "Top mark");
-        cardService.create(userId, deck.getId(), "Score is fine", "OK");
+        final var withPercent = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Score is 100%", "Top mark"))).get(0);
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Score is fine", "OK")));
 
         final var result = cardService.search(userId, "100%", null);
 
@@ -455,8 +422,9 @@ class CardServiceTest {
     void search_underscoreIsLiteral() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        final var withUnderscore = cardService.create(userId, deck.getId(), "snake_case", "naming");
-        cardService.create(userId, deck.getId(), "snakeXcase", "other");
+        final var withUnderscore = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("snake_case", "naming"))).get(0);
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("snakeXcase", "other")));
 
         final var result = cardService.search(userId, "snake_case", null);
 
@@ -468,7 +436,7 @@ class CardServiceTest {
     void search_noMatches() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Test Deck");
-        cardService.create(userId, deck.getId(), "Photosynthesis", "Plant");
+        cardService.createMany(userId, deck.getId(), List.of(new NewCard("Photosynthesis", "Plant")));
 
         final var result = cardService.search(userId, "mitochondria", null);
 

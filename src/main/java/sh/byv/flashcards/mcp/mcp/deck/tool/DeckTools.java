@@ -5,8 +5,6 @@ import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckTool;
 import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckResponse;
 import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckTool;
 import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.tool.getdeck.GetDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.tool.getdeck.GetDeckResponse;
 import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksTool;
 import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksResponse;
 import sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck.UpdateDeckTool;
@@ -32,7 +30,6 @@ public class DeckTools {
     private final DeleteDeckTool deleteDeckTool;
     private final CreateDeckTool createDeckTool;
     private final ListDecksTool listDecksTool;
-    private final GetDeckTool getDeckTool;
 
     @Tool(description = "Create a new flashcard deck",
             annotations = @Tool.Annotations(title = "Create Deck", destructiveHint = false,
@@ -47,14 +44,6 @@ public class DeckTools {
                     destructiveHint = false, idempotentHint = true, openWorldHint = false))
     ListDecksResponse listDecks() {
         return listDecksTool.execute(securityService.getUserId());
-    }
-
-    @Tool(description = "Get a flashcard deck by ID",
-            annotations = @Tool.Annotations(title = "Get Deck", readOnlyHint = true,
-                    destructiveHint = false, idempotentHint = true, openWorldHint = false))
-    GetDeckResponse getDeck(@ToolArg(description = "ID of the deck")
-                            @Positive final long deckId) {
-        return getDeckTool.execute(securityService.getUserId(), deckId);
     }
 
     @Tool(description = "Rename a flashcard deck",

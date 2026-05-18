@@ -34,10 +34,6 @@ public class DeckService {
         return deckRepository.cardCountsByUserDecks(userId, OffsetDateTime.now(ZoneOffset.UTC));
     }
 
-    public DeckCardCount cardCountsForDeck(final String userId, final Long deckId) {
-        return deckRepository.cardCountsForDeck(userId, deckId, OffsetDateTime.now(ZoneOffset.UTC));
-    }
-
     public DeckEntity findByIdAndUserId(final String userId, final Long id) {
         return deckRepository.findByUserIdAndId(userId, id)
                 .orElseThrow(() -> new NotFoundException("Deck not found: " + id));

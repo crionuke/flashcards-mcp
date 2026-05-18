@@ -3,11 +3,13 @@ package sh.byv.flashcards.mcp.mcp.review.reviewcard;
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.deck.DeckService;
 import sh.byv.flashcards.mcp.fsrs.Rating;
+import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,8 +34,10 @@ class ReviewCardToolTest {
     void execute() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Deck");
-        final var first = cardService.create(userId, deck.getId(), "Q1", "A1");
-        final var second = cardService.create(userId, deck.getId(), "Q2", "A2");
+        final var created = cardService.createMany(userId, deck.getId(),
+                List.of(new NewCard("Q1", "A1"), new NewCard("Q2", "A2")));
+        final var first = created.get(0);
+        final var second = created.get(1);
 
         final var response = reviewCardTool.execute(userId, first.getId(), Rating.GOOD);
 
@@ -47,7 +51,7 @@ class ReviewCardToolTest {
     void execute_deckExhausted() {
         final var userId = UUID.randomUUID().toString();
         final var deck = deckService.create(userId, "Deck");
-        final var card = cardService.create(userId, deck.getId(), "Q", "A");
+        final var card = cardService.createMany(userId, deck.getId(), List.of(new NewCard("Q", "A"))).get(0);
 
         final var response = reviewCardTool.execute(userId, card.getId(), Rating.GOOD);
 

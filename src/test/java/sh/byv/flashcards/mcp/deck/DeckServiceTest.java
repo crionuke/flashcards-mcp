@@ -2,11 +2,13 @@ package sh.byv.flashcards.mcp.deck;
 
 import sh.byv.flashcards.mcp.card.CardService;
 import sh.byv.flashcards.mcp.exception.NotFoundException;
+import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -124,10 +126,10 @@ class DeckServiceTest {
         final var deckB = deckService.create(userId, "Deck B");
         final var emptyDeck = deckService.create(userId, "Empty");
         final var otherDeck = deckService.create(otherUserId, "Other");
-        cardService.create(userId, deckA.getId(), "q1", "a1");
-        cardService.create(userId, deckA.getId(), "q2", "a2");
-        cardService.create(userId, deckB.getId(), "q3", "a3");
-        cardService.create(otherUserId, otherDeck.getId(), "q4", "a4");
+        cardService.createMany(userId, deckA.getId(),
+                List.of(new NewCard("q1", "a1"), new NewCard("q2", "a2")));
+        cardService.createMany(userId, deckB.getId(), List.of(new NewCard("q3", "a3")));
+        cardService.createMany(otherUserId, otherDeck.getId(), List.of(new NewCard("q4", "a4")));
 
         final var counts = deckService.cardCountsByUserDecks(userId);
 
@@ -148,40 +150,6 @@ class DeckServiceTest {
         final var counts = deckService.cardCountsByUserDecks(userId);
 
         assertTrue(counts.isEmpty());
-    }
-
-    @Test
-    void cardCountsForDeck() {
-        final var userId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Deck");
-        cardService.create(userId, deck.getId(), "q1", "a1");
-        cardService.create(userId, deck.getId(), "q2", "a2");
-
-        final var counts = deckService.cardCountsForDeck(userId, deck.getId());
-
-        assertEquals(2L, counts.cardCount());
-        assertEquals(2L, counts.dueCards());
-    }
-
-    @Test
-    void cardCountsForDeck_emptyDeck() {
-        final var userId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Empty");
-
-        final var counts = deckService.cardCountsForDeck(userId, deck.getId());
-
-        assertEquals(0L, counts.cardCount());
-        assertEquals(0L, counts.dueCards());
-    }
-
-    @Test
-    void cardCountsForDeck_wrongUser() {
-        final var userId = UUID.randomUUID().toString();
-        final var otherUserId = UUID.randomUUID().toString();
-        final var deck = deckService.create(userId, "Deck");
-        cardService.create(userId, deck.getId(), "q1", "a1");
-
-        assertNull(deckService.cardCountsForDeck(otherUserId, deck.getId()));
     }
 
     @Test
