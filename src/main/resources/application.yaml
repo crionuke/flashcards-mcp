@@ -16,7 +16,7 @@ quarkus:
       enable: false
       path: flashcards-mcp.log
     console:
-      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%X{mdcId}] [%X{userId}] [%c{2.}] (%t) %s%e%n"
+      format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%X{mdcId}] [%X{user}] [%c{2.}] (%t) %s%e%n"
     category:
       "sh.byv.flashcards.mcp":
         level: INFO
