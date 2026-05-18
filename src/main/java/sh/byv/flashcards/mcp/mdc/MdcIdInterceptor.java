@@ -23,9 +23,9 @@ class MdcIdInterceptor {
     Object intercept(final InvocationContext context) throws Exception {
         MDC.put("mdcId", UUID.randomUUID().toString());
         try {
-            MDC.put("userId", securityService.getUserId());
+            MDC.put("user", securityService.getUserEmail());
         } catch (final UnauthorizedException ignored) {
-            MDC.put("userId", "unauthorized");
+            MDC.put("user", "unauthorized");
         }
         try {
             return context.proceed();

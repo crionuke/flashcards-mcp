@@ -25,9 +25,9 @@ public class MdcFilter implements ContainerRequestFilter, ContainerResponseFilte
         final var mdcId = requestId != null ? requestId : UUID.randomUUID().toString();
         MDC.put("mdcId", mdcId);
         try {
-            MDC.put("userId", securityService.getUserId());
+            MDC.put("user", securityService.getUserEmail());
         } catch (final UnauthorizedException ignored) {
-            MDC.put("userId", "unauthorized");
+            MDC.put("user", "unauthorized");
         }
     }
 
