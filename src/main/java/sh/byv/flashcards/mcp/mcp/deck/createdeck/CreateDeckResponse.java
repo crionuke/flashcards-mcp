@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.tool.createdeck;
+package sh.byv.flashcards.mcp.mcp.deck.createdeck;
 
 import sh.byv.flashcards.mcp.deck.DeckEntity;
 

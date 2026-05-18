@@ -2,8 +2,6 @@ package sh.byv.flashcards.mcp.mcp.review;
 
 import sh.byv.flashcards.mcp.security.SecurityService;
 import sh.byv.flashcards.mcp.fsrs.Rating;
-import sh.byv.flashcards.mcp.mcp.review.getduecardcount.GetDueCardCountTool;
-import sh.byv.flashcards.mcp.mcp.review.getduecardcount.GetDueCardCountResponse;
 import sh.byv.flashcards.mcp.mcp.review.getnextcard.GetNextCardTool;
 import sh.byv.flashcards.mcp.mcp.review.getnextcard.GetNextCardResponse;
 import sh.byv.flashcards.mcp.mcp.review.reviewcard.ReviewCardTool;
@@ -23,7 +21,6 @@ import lombok.extern.slf4j.Slf4j;
 @AllArgsConstructor
 public class ReviewTools {
 
-    private final GetDueCardCountTool getDueCardCountTool;
     private final SecurityService securityService;
     private final GetNextCardTool getNextCardTool;
     private final ReviewCardTool reviewCardTool;
@@ -34,14 +31,6 @@ public class ReviewTools {
     GetNextCardResponse getNextCard(@ToolArg(description = "ID of the deck")
                                     @Positive final long deckId) {
         return getNextCardTool.execute(securityService.getUserId(), deckId);
-    }
-
-    @Tool(description = "Get the count of flashcards due for review in a deck",
-            annotations = @Tool.Annotations(title = "Get Due Card Count", readOnlyHint = true, destructiveHint = false,
-                    idempotentHint = true, openWorldHint = false))
-    GetDueCardCountResponse getDueCardCount(@ToolArg(description = "ID of the deck")
-                                            @Positive final long deckId) {
-        return getDueCardCountTool.execute(securityService.getUserId(), deckId);
     }
 
     @Tool(description = """

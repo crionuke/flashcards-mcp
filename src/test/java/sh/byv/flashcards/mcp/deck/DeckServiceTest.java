@@ -86,18 +86,6 @@ class DeckServiceTest {
     }
 
     @Test
-    void updateDeck() {
-        final var userId = UUID.randomUUID().toString();
-        final var created = deckService.create(userId, "Old Name");
-        final var originalUpdatedAt = created.getUpdatedAt();
-
-        final var updated = deckService.update(userId, created.getId(), "New Name");
-
-        assertEquals("New Name", updated.getName());
-        assertFalse(updated.getUpdatedAt().isBefore(originalUpdatedAt));
-    }
-
-    @Test
     void deleteDeck() {
         final var userId = UUID.randomUUID().toString();
         final var created = deckService.create(userId, "To Delete");

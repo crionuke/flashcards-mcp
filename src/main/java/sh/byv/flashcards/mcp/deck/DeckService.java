@@ -39,14 +39,6 @@ public class DeckService {
                 .orElseThrow(() -> new NotFoundException("Deck not found: " + id));
     }
 
-    public DeckEntity update(final String userId, final Long id, final String name) {
-        final var deck = findByIdAndUserId(userId, id);
-        deck.setName(name);
-        deck.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
-        log.info("Updated deck: {}", id);
-        return deck;
-    }
-
     public void delete(final String userId, final Long id) {
         final var deck = findByIdAndUserId(userId, id);
         deckRepository.delete(deck);

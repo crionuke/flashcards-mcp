@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck;
+package sh.byv.flashcards.mcp.mcp.deck.deletedeck;
 
 import sh.byv.flashcards.mcp.deck.DeckService;
 import sh.byv.flashcards.mcp.exception.NotFoundException;

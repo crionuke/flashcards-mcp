@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.deck.tool.createdeck;
+package sh.byv.flashcards.mcp.mcp.deck.createdeck;
 
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;

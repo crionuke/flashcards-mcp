@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,8 +23,6 @@ import java.util.Optional;
 public class CardService {
 
     private static final int MAX_BATCH_SIZE = 1024;
-    private static final int SEARCH_MAX_TOKENS = 8;
-    private static final int SEARCH_LIMIT = 100;
 
     private final CardRepository cardRepository;
     private final DeckService deckService;
@@ -79,31 +76,6 @@ public class CardService {
     public Optional<CardEntity> findNextDue(final String userId, final Long deckId) {
         deckService.findByIdAndUserId(userId, deckId);
         return cardRepository.findNextDue(userId, deckId, OffsetDateTime.now(ZoneOffset.UTC));
-    }
-
-    public long countDue(final String userId, final Long deckId) {
-        deckService.findByIdAndUserId(userId, deckId);
-        return cardRepository.countDue(userId, deckId, OffsetDateTime.now(ZoneOffset.UTC));
-    }
-
-    public CardSearchResult search(final String userId, final String query, final Long deckId) {
-        if (query == null || query.isBlank()) {
-            throw new BadRequestException("query must not be blank");
-        }
-        final var trimmed = query.trim();
-        final var tokens = Arrays.stream(trimmed.split("\\s+"))
-                .filter(token -> !token.isEmpty())
-                .limit(SEARCH_MAX_TOKENS)
-                .toList();
-        if (deckId != null) {
-            deckService.findByIdAndUserId(userId, deckId);
-        }
-        final var fetched = cardRepository.search(userId, deckId, tokens, SEARCH_LIMIT + 1);
-        final var truncated = fetched.size() > SEARCH_LIMIT;
-        final var cards = truncated ? fetched.subList(0, SEARCH_LIMIT) : fetched;
-        log.info("Searched cards for deckId: {}, tokens: {}, found: {}, truncated: {}",
-                deckId, tokens.size(), cards.size(), truncated);
-        return new CardSearchResult(cards, truncated);
     }
 
     public CardEntity review(final String userId, final Long cardId, final Rating rating) {

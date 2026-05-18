@@ -1,14 +1,12 @@
-package sh.byv.flashcards.mcp.mcp.deck.tool;
+package sh.byv.flashcards.mcp.mcp.deck;
 
 import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.tool.createdeck.CreateDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.tool.deletedeck.DeleteDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksTool;
-import sh.byv.flashcards.mcp.mcp.deck.tool.listdecks.ListDecksResponse;
-import sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck.UpdateDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.tool.updatedeck.UpdateDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckTool;
+import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckResponse;
+import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksTool;
+import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksResponse;
 import sh.byv.flashcards.mcp.mdc.WithMdcId;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
@@ -26,7 +24,6 @@ import lombok.extern.slf4j.Slf4j;
 public class DeckTools {
 
     private final SecurityService securityService;
-    private final UpdateDeckTool updateDeckTool;
     private final DeleteDeckTool deleteDeckTool;
     private final CreateDeckTool createDeckTool;
     private final ListDecksTool listDecksTool;
@@ -44,16 +41,6 @@ public class DeckTools {
                     destructiveHint = false, idempotentHint = true, openWorldHint = false))
     ListDecksResponse listDecks() {
         return listDecksTool.execute(securityService.getUserId());
-    }
-
-    @Tool(description = "Rename a flashcard deck",
-            annotations = @Tool.Annotations(title = "Update Deck", destructiveHint = false,
-                    idempotentHint = true, openWorldHint = false))
-    UpdateDeckResponse updateDeck(@ToolArg(description = "ID of the deck")
-                                  @Positive final long deckId,
-                                  @ToolArg(description = "New name for the deck")
-                                  @NotBlank @Size(max = 255) final String name) {
-        return updateDeckTool.execute(securityService.getUserId(), deckId, name);
     }
 
     @Tool(description = "Delete a flashcard deck and all its cards",
