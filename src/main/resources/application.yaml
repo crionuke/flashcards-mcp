@@ -37,6 +37,14 @@ quarkus:
         authenticated:
           paths: /mcp/*
           policy: authenticated
+        permit-all:
+          paths: /api/waitlist
+          policy: permit-all
+          methods: POST
+        authenticated-me:
+          paths: /api/waitlist/me
+          policy: authenticated
+          methods: POST
   oidc:
     resource-metadata:
       enabled: true
