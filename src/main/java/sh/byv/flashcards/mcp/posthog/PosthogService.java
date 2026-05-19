@@ -1,11 +1,13 @@
 package sh.byv.flashcards.mcp.posthog;
 
 import com.posthog.java.PostHog;
+import io.quarkus.runtime.Startup;
 import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Startup
 @ApplicationScoped
 public class PosthogService {
 
@@ -32,7 +34,7 @@ public class PosthogService {
 
         try {
             postHog.capture(userId, eventName);
-            log.debug("Captured event {} for user {}", eventName, userId);
+            log.info("Captured event {} for user {}", eventName, userId);
         } catch (final Exception e) {
             log.error("PostHog capture failed, event={}, user={}", eventName, userId, e);
         }
