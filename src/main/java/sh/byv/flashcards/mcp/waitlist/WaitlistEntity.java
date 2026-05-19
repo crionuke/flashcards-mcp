@@ -10,7 +10,7 @@ import java.time.OffsetDateTime;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name = "land_waitlist")
+@Table(name = "flashcards_waitlist")
 class WaitlistEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
