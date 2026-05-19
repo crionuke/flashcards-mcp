@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.analytics.listeners;
+package sh.byv.flashcards.mcp.mcp;
 
 import io.quarkiverse.mcp.server.McpConnection;
 import io.quarkiverse.mcp.server.Notification;
@@ -13,18 +13,16 @@ import sh.byv.flashcards.mcp.security.SecurityService;
 @Slf4j
 @ApplicationScoped
 @AllArgsConstructor
-public class ConnectorInitializedListener {
+public class McpListener {
 
-    private final SecurityService securityService;
     private final AnalyticsService analyticsService;
+    private final SecurityService securityService;
 
     @Notification(Type.INITIALIZED)
     void onInitialized(final McpConnection connection) {
-        securityService.findUserId().ifPresentOrElse(
-                userId -> {
-                    log.info("Connector initialized, recording CONNECTOR_CONNECTED for user: {}", userId);
-                    analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
-                },
-                () -> log.debug("Initialized notification for unauthenticated connection: {}", connection.id()));
+        securityService.findUserId().ifPresent(userId -> {
+            log.info("Connector initialized, recording CONNECTOR_CONNECTED for user {}", userId);
+            analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
+        });
     }
 }

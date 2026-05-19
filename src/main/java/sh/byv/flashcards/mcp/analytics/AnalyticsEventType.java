@@ -4,8 +4,8 @@ import java.util.Locale;
 
 public enum AnalyticsEventType {
 
-    SSO_COMPLETED,
     CONNECTOR_CONNECTED,
+    FIRST_DECK_CREATED,
     FIRST_REVIEW_COMPLETED;
 
     public String getEventType() {

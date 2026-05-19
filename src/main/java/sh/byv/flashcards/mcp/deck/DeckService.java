@@ -1,5 +1,7 @@
 package sh.byv.flashcards.mcp.deck;
 
+import sh.byv.flashcards.mcp.analytics.AnalyticsEventType;
+import sh.byv.flashcards.mcp.analytics.AnalyticsService;
 import sh.byv.flashcards.mcp.exception.NotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -17,12 +19,14 @@ import java.util.Map;
 @AllArgsConstructor
 public class DeckService {
 
+    private final AnalyticsService analyticsService;
     private final DeckRepository deckRepository;
 
     public DeckEntity create(final String userId, final String name) {
         final var deck = new DeckEntity(userId, name);
         deckRepository.persist(deck);
         log.info("Created deck: {}", deck.getId());
+        analyticsService.recordOnce(userId, AnalyticsEventType.FIRST_DECK_CREATED);
         return deck;
     }
 
