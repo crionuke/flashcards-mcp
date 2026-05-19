@@ -39,7 +39,7 @@ quarkus:
           policy: authenticated
         permit-all:
           paths: /api/waitlist
-          policy: permit-all
+          policy: permit
           methods: POST
         authenticated-me:
           paths: /api/waitlist/me

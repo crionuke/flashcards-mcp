@@ -296,6 +296,9 @@
     font-variation-settings: "opsz" 30;
   }
 
+  /* small "Step 01 · Sign in" label right above the hero CTA — mirrors the
+     post-SSO eyebrow above the install button so the two screens read as
+     one sequence. */
   .cta-step {
     font-family: "JetBrains Mono", monospace;
     font-size: 11px;
@@ -351,6 +354,7 @@
     line-height: 1.45;
   }
 
+  /* ---- post-SSO install panel ---- */
   .install-panel {
     display: flex;
     flex-direction: column;
@@ -487,6 +491,7 @@
       0 24px 60px rgba(28,26,23,0.12);
     background: #FCFBF8;
   }
+  /* Hero chat decorations: paper-clip and tape */
   .chat-card::before {
     content: "";
     position: absolute;
@@ -1009,6 +1014,9 @@
   footer .credit { color: var(--muted); }
 
   /* ---------------- POST-SSO SCREEN ---------------- */
+  /* The landing is suppressed when the user is authenticated; only the install
+     ticket and the footer remain (plus the nav, which morphs into a signed-in
+     pill on its own). */
   .post-sso { display: none; }
   body.is-authenticated .landing { display: none !important; }
   body.is-authenticated .post-sso { display: block; }
@@ -1038,6 +1046,7 @@
     to   { opacity: 1; transform: translateY(0) rotate(0); }
   }
 
+  /* rubber-stamp "APPROVED" tilted in the corner */
   .post-sso-stamp {
     position: absolute;
     top: -14px;
@@ -1057,7 +1066,7 @@
     z-index: 1;
   }
   .post-sso-stamp::before {
-    content: "\2713";
+    content: "✓";
     width: 15px; height: 15px;
     border-radius: 50%;
     background: var(--paper);
@@ -1162,6 +1171,7 @@
     padding: 0 2px;
   }
 
+  /* --- manual install: secondary, technical path under the primary CTA --- */
   .manual-install {
     margin-top: 30px;
     display: flex;
@@ -1308,6 +1318,7 @@
     opacity: 1;
   }
 
+  /* perforated tear with circle "punch-outs" — same pattern as price card */
   .post-sso-perf {
     height: 1.5px;
     background-image: repeating-linear-gradient(to right, var(--ink) 0 5px, transparent 5px 10px);
@@ -1403,6 +1414,7 @@
   @media (max-width: 720px) {
     .container { padding: 0 22px; }
 
+    /* nav */
     nav.top { padding: 22px 0 6px; }
     .logo { font-size: 27px; }
     .logo .beta-tag {
@@ -1417,6 +1429,7 @@
       letter-spacing: 0.14em;
     }
 
+    /* hero */
     .hero { padding: 36px 0 64px; }
     .eyebrow { margin-bottom: 24px; }
     h1.headline {
@@ -1444,6 +1457,7 @@
     .chat-card { transform: none !important; }
     .chat-card::before, .chat-card::after { display: none; }
 
+    /* sections */
     section { padding: 70px 0; }
     h2 {
       font-size: clamp(34px, 8.6vw, 54px);
@@ -1451,12 +1465,14 @@
     }
     .section-label::after { max-width: 50px; }
 
+    /* steps */
     .step { padding: 48px 0; gap: 26px; }
     .step-num { font-size: 84px; }
     .step h3 { font-size: clamp(24px, 6.6vw, 32px); max-width: 100%; }
     .step p { font-size: 16.5px; max-width: 100%; }
     .step .step-meta { margin-top: 18px; }
 
+    /* story */
     .story { margin: 30px -1000px; padding: 88px 1000px 78px; }
     .story p { font-size: 19px; }
     .story-quote-mark { font-size: 150px; }
@@ -1466,6 +1482,7 @@
     .story .signature-role { font-size: 10px; letter-spacing: 0.16em; gap: 8px; }
     .story .signature-role::before { width: 16px; }
 
+    /* pricing */
     .pricing { padding: 80px 1000px; }
     .pricing-wrap { gap: 40px; }
     .pricing-copy h2 { margin-bottom: 20px; }
@@ -1496,6 +1513,7 @@
       min-width: 0;
     }
 
+    /* faq */
     .faq-item {
       grid-template-columns: 1fr;
       gap: 8px;
@@ -1505,6 +1523,7 @@
     .faq-q { font-size: 20px; margin-bottom: 8px; }
     .faq-a { font-size: 16px; }
 
+    /* final cta */
     .final-cta { margin: 30px -1000px 0; padding: 80px 1000px 90px; }
     .final-cta .btn-primary {
       font-size: 16px;
@@ -1513,6 +1532,7 @@
       display: inline-flex;
     }
 
+    /* footer */
     footer { padding: 38px 0; }
     .footer-grid {
       flex-direction: column;
@@ -1522,6 +1542,7 @@
     footer .links { line-height: 2.1; }
     footer .links a { margin-right: 18px; }
 
+    /* post-sso card */
     .post-sso { padding: 30px 0 60px; }
     .post-sso-card { padding: 44px 26px 28px; }
     .post-sso-perf { margin-left: -26px; margin-right: -26px; }
