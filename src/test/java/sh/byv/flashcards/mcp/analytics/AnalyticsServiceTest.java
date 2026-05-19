@@ -23,30 +23,30 @@ class AnalyticsServiceTest {
     void recordOnce_recordsFirstEvent() {
         final var userId = UUID.randomUUID().toString();
 
-        analyticsService.recordOnce(userId, AnalyticsEventType.SSO_COMPLETED);
+        analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
 
         assertEquals(1L, analyticsEventRepository.count("userId = ?1 and type = ?2",
-                userId, AnalyticsEventType.SSO_COMPLETED));
+                userId, AnalyticsEventType.CONNECTOR_CONNECTED));
     }
 
     @Test
     void recordOnce_isIdempotentForSameUserAndType() {
         final var userId = UUID.randomUUID().toString();
 
-        analyticsService.recordOnce(userId, AnalyticsEventType.SSO_COMPLETED);
-        analyticsService.recordOnce(userId, AnalyticsEventType.SSO_COMPLETED);
-        analyticsService.recordOnce(userId, AnalyticsEventType.SSO_COMPLETED);
+        analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
+        analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
+        analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
 
         assertEquals(1L, analyticsEventRepository.count("userId = ?1 and type = ?2",
-                userId, AnalyticsEventType.SSO_COMPLETED));
+                userId, AnalyticsEventType.CONNECTOR_CONNECTED));
     }
 
     @Test
     void recordOnce_recordsDifferentTypesForSameUser() {
         final var userId = UUID.randomUUID().toString();
 
-        analyticsService.recordOnce(userId, AnalyticsEventType.SSO_COMPLETED);
         analyticsService.recordOnce(userId, AnalyticsEventType.CONNECTOR_CONNECTED);
+        analyticsService.recordOnce(userId, AnalyticsEventType.FIRST_DECK_CREATED);
         analyticsService.recordOnce(userId, AnalyticsEventType.FIRST_REVIEW_COMPLETED);
 
         assertEquals(3L, analyticsEventRepository.count("userId = ?1", userId));
