@@ -21,3 +21,6 @@ quarkus:
       secret: flashcards-mcp
     resource-metadata:
       force-https-scheme: false
+flashcards:
+  posthog:
+    enabled: false

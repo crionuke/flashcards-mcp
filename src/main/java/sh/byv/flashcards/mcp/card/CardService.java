@@ -1,5 +1,7 @@
 package sh.byv.flashcards.mcp.card;
 
+import sh.byv.flashcards.mcp.analytics.AnalyticsEventType;
+import sh.byv.flashcards.mcp.analytics.AnalyticsService;
 import sh.byv.flashcards.mcp.deck.DeckService;
 import sh.byv.flashcards.mcp.exception.BadRequestException;
 import sh.byv.flashcards.mcp.exception.NotFoundException;
@@ -27,6 +29,7 @@ public class CardService {
     private final CardRepository cardRepository;
     private final DeckService deckService;
     private final FsrsService fsrsService;
+    private final AnalyticsService analyticsService;
 
     public List<CardEntity> createMany(final String userId, final Long deckId, final List<NewCard> cards) {
         if (cards.isEmpty()) {
@@ -85,6 +88,7 @@ public class CardService {
         card.setUpdatedAt(OffsetDateTime.now(ZoneOffset.UTC));
         deckService.markReviewed(card.getDeck());
         log.info("Reviewed card: {} with rating: {}", cardId, rating);
+        analyticsService.recordOnce(userId, AnalyticsEventType.FIRST_REVIEW_COMPLETED);
         return card;
     }
 }

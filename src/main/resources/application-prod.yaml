@@ -16,3 +16,10 @@ quarkus:
     resource-metadata:
       scopes: ${AUTH_RESOURCE_SCOPES}
       force-https-scheme: true
+
+flashcards:
+  posthog:
+    enabled: ${POSTHOG_ENABLED}
+    server:
+      api-key: ${POSTHOG_API_KEY}
+      host: ${POSTHOG_HOST}
