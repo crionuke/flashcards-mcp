@@ -1,8 +1,9 @@
 package sh.byv.flashcards.mcp.waitlist;
 
-import io.quarkus.security.identity.SecurityIdentity;
+import sh.byv.flashcards.mcp.security.SecurityService;
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
@@ -13,11 +14,12 @@ import lombok.AllArgsConstructor;
 
 @Path("/api/waitlist")
 @Consumes(MediaType.APPLICATION_JSON)
+@ApplicationScoped
 @AllArgsConstructor
 public class WaitlistResource {
 
     private final WaitlistService waitlistService;
-    private final SecurityIdentity securityIdentity;
+    private final SecurityService securityService;
 
     @POST
     @PermitAll
@@ -30,7 +32,7 @@ public class WaitlistResource {
     @Path("/me")
     @RolesAllowed("**")
     public Response registerMe(@Valid WaitlistMeRequest request) {
-        String email = securityIdentity.getAttribute("email");
+        String email = securityService.getUserEmail();
         waitlistService.register(request.type(), email);
         return Response.status(Response.Status.CREATED).build();
     }
