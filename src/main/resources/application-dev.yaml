@@ -13,15 +13,13 @@ quarkus:
       enabled: true
       origins: http://localhost:6274
   oidc:
-    token:
-      audience: flashcards-mcp
     auth-server-url: http://localhost:8001/realms/flashcards
     client-id: flashcards-mcp
     credentials:
       secret: flashcards-mcp
     mcp:
       token:
-        audience: ${quarkus.oidc.token.audience}
+        audience: flashcards-mcp
       auth-server-url: ${quarkus.oidc.auth-server-url}
       client-id: ${quarkus.oidc.client-id}
       credentials:
@@ -29,5 +27,8 @@ quarkus:
       resource-metadata:
         force-https-scheme: false
 flashcards:
+  page:
+    connector-install-url: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Flashcards&connectorUrl=http%3A%2F%2Flocalhost%3A8080%2Fmcp
+    mcp-server-url: http://localhost:8080/mcp
   posthog:
     enabled: false

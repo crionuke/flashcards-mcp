@@ -7,8 +7,6 @@ quarkus:
   oidc:
     roles:
       role-claim-path: realm_access/roles
-    token:
-      audience: ${AUTH_TOKEN_AUDIENCE}
     auth-server-url: ${AUTH_BASE_URL}/realms/${AUTH_REALM}
     client-id: ${AUTH_CLIENT_ID}
     credentials:
@@ -17,7 +15,7 @@ quarkus:
       roles:
         role-claim-path: ${quarkus.oidc.roles.role-claim-path}
       token:
-        audience: ${quarkus.oidc.token.audience}
+        audience: ${AUTH_TOKEN_AUDIENCE}
       auth-server-url: ${quarkus.oidc.auth-server-url}
       client-id: ${quarkus.oidc.client-id}
       credentials:

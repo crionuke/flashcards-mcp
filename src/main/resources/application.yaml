@@ -65,9 +65,6 @@ quarkus:
         enabled: true
 
 flashcards:
-  page:
-    connector-install-url: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Flashcards&connectorUrl=https%3A%2F%2Fflashcards.starters.app%2Fmcp
-    mcp-server-url: https://flashcards.starters.app/mcp
   fsrs:
     desired-retention: 0.9
     learning-steps: 1m,10m
