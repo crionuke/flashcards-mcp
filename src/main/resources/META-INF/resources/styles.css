@@ -474,57 +474,190 @@
     padding: 0 2px;
   }
 
-  /* ----------- CHAT MOCKUP ----------- */
+  /* ----------- CHAT MOCKUP — phone screenshot ----------- */
   .chat-card {
     position: relative;
     isolation: isolate;
+    display: flex;
+    justify-content: center;
   }
   .product-screen {
     display: block;
     width: 100%;
+    max-width: 320px;
     height: auto;
-    border-radius: 14px;
+    border-radius: 28px;
     border: 1px solid rgba(28,26,23,0.06);
     box-shadow:
       0 1px 0 rgba(28,26,23,0.06),
       0 6px 16px rgba(28,26,23,0.06),
-      0 24px 60px rgba(28,26,23,0.12);
+      0 28px 70px rgba(28,26,23,0.16);
     background: #FCFBF8;
   }
-  /* Hero chat decorations: paper-clip and tape */
+
+  /* Hero chat decorations: tape strips pinning the phone screenshot to paper. */
   .chat-card::before {
     content: "";
     position: absolute;
-    top: -22px;
-    left: 36px;
-    width: 80px;
-    height: 24px;
-    background: rgba(240,216,91,0.7);
-    transform: rotate(-3deg);
-    z-index: -1;
+    top: -14px;
+    left: 50%;
+    margin-left: -120px;
+    width: 64px;
+    height: 20px;
+    background: rgba(240,216,91,0.72);
+    transform: rotate(-4deg);
+    z-index: 3;
     box-shadow: 0 1px 2px rgba(0,0,0,0.06);
   }
   .chat-card::after {
     content: "";
     position: absolute;
-    top: -16px;
-    right: 50px;
-    width: 60px;
-    height: 22px;
-    background: rgba(192,78,44,0.35);
-    transform: rotate(5deg);
-    z-index: -1;
+    top: -12px;
+    left: 50%;
+    margin-left: 56px;
+    width: 52px;
+    height: 18px;
+    background: rgba(192,78,44,0.32);
+    transform: rotate(6deg);
+    z-index: 3;
   }
 
   @media (min-width: 920px) {
     .hero-grid {
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 80px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
       align-items: center;
+    }
+    .product-screen {
+      max-width: 340px;
     }
     .chat-card {
       transform: rotate(1.5deg);
     }
+  }
+
+  /* ---------------- HERO CHAT STACK ----------------
+     Two phone screenshots overlapped as a cascade — "you ask, Claude builds
+     the deck" (back) then "you practise" (front). Kept inside the hero so
+     the landing stays one page. Each phone gets its own rotation, tape and
+     a tiny chip caption naming its act. */
+  .chat-stack {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    min-height: 600px;
+    margin: 0 auto;
+  }
+  .chat-stack .chat-card {
+    position: absolute;
+    display: block;
+    /* Reset hero-card flex centering since each phone is positioned. */
+  }
+  .chat-stack .product-screen { max-width: 210px; }
+
+  .chat-stack .chat-card--a {
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transform: rotate(-2.2deg);
+  }
+  .chat-stack .chat-card--b {
+    top: 96px;
+    left: 116px;
+    z-index: 2;
+    transform: rotate(2.8deg);
+  }
+
+  /* Single distinct tape strip per phone — yellow on the "build" card,
+     terracotta on the "practise" card. Overrides the centered tapes baked
+     into .chat-card::before/::after. */
+  .chat-stack .chat-card--a::after,
+  .chat-stack .chat-card--b::before { display: none; }
+  .chat-stack .chat-card--a::before {
+    top: -10px;
+    left: 22px;
+    margin-left: 0;
+    width: 58px;
+    height: 19px;
+    transform: rotate(-7deg);
+  }
+  .chat-stack .chat-card--b::after {
+    top: -10px;
+    left: auto;
+    right: 22px;
+    margin-left: 0;
+    width: 56px;
+    height: 19px;
+    transform: rotate(7deg);
+  }
+
+  /* Tiny caption chip under each phone naming the act it shows. */
+  .chat-card-tag {
+    position: absolute;
+    left: 50%;
+    bottom: -16px;
+    transform: translateX(-50%) rotate(-1.5deg);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px 5px 10px;
+    box-shadow: 2px 2px 0 var(--terracotta);
+    z-index: 4;
+  }
+  /* Phone A's chip lifts ABOVE the phone — phone B (front, in its own
+     stacking context) covers phone A's bottom edge, so the chip would sit
+     under it if pinned to the bottom. Sitting above phone B's bounding
+     box keeps it fully visible regardless of z-index. */
+  .chat-card--a .chat-card-tag {
+    bottom: auto;
+    top: -38px;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .chat-card--b .chat-card-tag {
+    transform: translateX(-50%) rotate(1.5deg);
+    box-shadow: 2px 2px 0 var(--claude);
+  }
+  .chat-card-tag-num {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--terracotta);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    line-height: 1;
+  }
+  .chat-card--b .chat-card-tag-num { color: var(--claude); }
+
+  /* Override the inherited rise+translate animation since translate would
+     wipe out each phone's rotation. Fade in only, staggered between cards. */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .chat-stack .chat-card {
+    animation: fadeIn .9s cubic-bezier(.2,.7,.2,1) .55s both;
+  }
+  .chat-stack .chat-card--b { animation-delay: .85s; }
+
+  @media (min-width: 560px) {
+    .chat-stack { max-width: 380px; min-height: 660px; }
+    .chat-stack .product-screen { max-width: 230px; }
+    .chat-stack .chat-card--b { top: 108px; left: 132px; }
+  }
+
+  @media (min-width: 920px) {
+    .chat-stack { max-width: 420px; min-height: 720px; }
+    .chat-stack .product-screen { max-width: 250px; }
+    .chat-stack .chat-card--b { top: 122px; left: 148px; }
+    /* Reassert per-card rotation — defeats the @media .chat-card { rotate(1.5deg) } above. */
+    .chat-stack .chat-card.chat-card--a { transform: rotate(-2.2deg); }
+    .chat-stack .chat-card.chat-card--b { transform: rotate(2.8deg); }
   }
 
   /* ---------------- SHARED SECTION ---------------- */
@@ -1408,6 +1541,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .reveal > *, .chat-card { animation: none; opacity: 1; transform: none; }
+    /* Per-phone rotation already on .chat-card--a/--b is preserved by specificity;
+       just kill the fade-in animation for reduced-motion users. */
+    .chat-stack .chat-card { animation: none; opacity: 1; }
   }
 
   /* ---------------- MOBILE: phones & small tablets ---------------- */
@@ -1454,8 +1590,8 @@
       font-size: 16px;
     }
     .cta-note { max-width: 100%; }
-    .chat-card { transform: none !important; }
-    .chat-card::before, .chat-card::after { display: none; }
+    /* The hero chat stack keeps its tilt + tape on mobile. */
+    .chat-stack { margin-top: 12px; }
 
     /* sections */
     section { padding: 70px 0; }

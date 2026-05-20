@@ -47,12 +47,24 @@
         </div>
       </div>
 
-      <!-- Hero: real product screenshot -->
-      <div class="chat-card" aria-hidden="true">
-        <img src="/claude1.png"
-             alt="Claude creating a Spanish deck from a tutor's lesson notes"
-             class="product-screen"
-             width="800" height="1024">
+      <!-- Hero: stacked product screenshots — "you ask" → "you practise" -->
+      <div class="chat-stack" aria-hidden="true">
+        <div class="chat-card chat-card--a">
+          <img src="/claude1.png?v=13"
+               alt="Claude turning tutor's lesson notes into a new English deck"
+               class="product-screen"
+               width="1179" height="2556"
+               fetchpriority="high">
+          <span class="chat-card-tag"><span class="chat-card-tag-num">i.</span> build</span>
+        </div>
+        <div class="chat-card chat-card--b">
+          <img src="/claude2.png?v=13"
+               alt="Claude quizzing you on the first card from the new English deck"
+               class="product-screen"
+               width="1179" height="2556"
+               decoding="async">
+          <span class="chat-card-tag"><span class="chat-card-tag-num">ii.</span> practise</span>
+        </div>
       </div>
     </div>
   </section>
@@ -63,6 +75,6 @@
 {/content}
 
 {#scripts}
-<script type="module" src="/main.js?v=1"></script>
+<script type="module" src="/main.js?v=13"></script>
 {/scripts}
 {/include}
