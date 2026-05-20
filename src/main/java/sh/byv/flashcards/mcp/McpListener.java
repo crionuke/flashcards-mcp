@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import sh.byv.flashcards.achievement.AchievementService;
 import sh.byv.flashcards.achievement.AchievementType;
 import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.seed.SeedService;
 
 @Slf4j
 @ApplicationScoped
@@ -17,12 +18,16 @@ public class McpListener {
 
     private final AchievementService achievementService;
     private final SecurityService securityService;
+    private final SeedService seedService;
 
     @Notification(Type.INITIALIZED)
     void onInitialized(final McpConnection connection) {
         securityService.findUserId().ifPresent(userId -> {
-            log.info("Connector initialized, unlocking CONNECTOR_CONNECTED for user {}", userId);
-            achievementService.unlock(userId, AchievementType.CONNECTOR_CONNECTED);
+            if (achievementService.unlock(userId, AchievementType.CONNECTOR_CONNECTED)) {
+                if (seedService.shouldSeed(securityService.getUserEmail())) {
+                    seedService.populate(userId);
+                }
+            }
         });
     }
 }

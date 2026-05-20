@@ -15,10 +15,12 @@ public class AchievementService {
     private final AchievementRepository achievementRepository;
     private final PosthogService posthogService;
 
-    public void unlock(final String userId, final AchievementType type) {
-        if (achievementRepository.unlock(userId, type)) {
+    public boolean unlock(final String userId, final AchievementType type) {
+        final var unlocked = achievementRepository.unlock(userId, type);
+        if (unlocked) {
             log.info("Unlocked achievement: {} for user: {}", type, userId);
             posthogService.capture(userId, type.getEventName());
         }
+        return unlocked;
     }
 }

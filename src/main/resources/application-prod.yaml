@@ -35,3 +35,5 @@ flashcards:
     server:
       api-key: ${POSTHOG_API_KEY}
       host: ${POSTHOG_HOST}
+  seed:
+    emails: ${SEED_EMAILS}
