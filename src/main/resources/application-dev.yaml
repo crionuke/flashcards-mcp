@@ -19,8 +19,15 @@ quarkus:
     client-id: flashcards-mcp
     credentials:
       secret: flashcards-mcp
-    resource-metadata:
-      force-https-scheme: false
+    mcp:
+      token:
+        audience: ${quarkus.oidc.token.audience}
+      auth-server-url: ${quarkus.oidc.auth-server-url}
+      client-id: ${quarkus.oidc.client-id}
+      credentials:
+        secret: ${quarkus.oidc.credentials.secret}
+      resource-metadata:
+        force-https-scheme: false
 flashcards:
   posthog:
     enabled: false

@@ -46,15 +46,23 @@ quarkus:
           policy: authenticated
           methods: POST
   oidc:
-    application-type: hybrid
+    # Default tenant: web-app code flow for the landing/post-sso pages and
+    # same-origin API calls from the post-sso JS (session cookie auth).
+    application-type: web-app
     authentication:
       redirect-path: /post-sso
       restore-path-after-redirect: false
     logout:
       path: /logout
       post-logout-path: /
-    resource-metadata:
-      enabled: true
+    # Dedicated tenant for the MCP endpoints — bearer-only, so unauthenticated
+    # requests get 401 instead of the code-flow redirect.
+    mcp:
+      tenant-paths:
+        - /mcp/*
+      application-type: service
+      resource-metadata:
+        enabled: true
 
 flashcards:
   page:
