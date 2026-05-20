@@ -18,6 +18,9 @@ quarkus:
       force-https-scheme: true
 
 flashcards:
+  page:
+    connector-install-url: ${CONNECTOR_INSTALL_URL}
+    mcp-server-url: ${MCP_SERVER_URL}
   posthog:
     enabled: ${POSTHOG_ENABLED}
     server:

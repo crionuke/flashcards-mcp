@@ -1,0 +1,111 @@
+{#include base}
+{#title}Flashcards — Install in Claude{/title}
+{#canonical}https://flashcards.starters.app/post-sso{/canonical}
+{#ogUrl}https://flashcards.starters.app/post-sso{/ogUrl}
+{#ogTitle}Install Flashcards in Claude{/ogTitle}
+{#ogDescription}One click left — install the Flashcards connector in Claude. Spaced repetition that builds itself from your tutor's notes.{/ogDescription}
+
+{#content}
+<!-- ============================================================
+     POST-SSO: the only thing the user sees once signed in. A
+     focused "install ticket" — stamped, perforated, and over
+     in 30 seconds.
+     ============================================================ -->
+<section class="post-sso" aria-live="polite">
+  <div class="container">
+    <div class="post-sso-wrap">
+      <article class="post-sso-card">
+        <div class="post-sso-stamp" aria-hidden="true">Ready</div>
+
+        <div class="post-sso-eye">
+          <span class="num">Step 02 / 02</span>
+          <span>Install in Claude</span>
+        </div>
+
+        <h1 class="post-sso-h">
+          One click left.<br>
+          <em>Install in Claude.</em>
+        </h1>
+
+        <a class="post-sso-install-cta"
+           data-install-cta
+           href="{data.connectorInstallUrl}"
+           target="_blank"
+           rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#fff" opacity=".15"/>
+            <path d="M7 12h10M13 7l5 5-5 5" stroke="#fff" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          Install CONNECTOR in Claude
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <p class="post-sso-microcopy">
+          Click the button, then <strong>approve in Claude</strong>. About 30 seconds.
+        </p>
+
+        <div class="manual-install" aria-label="Manual install option">
+          <div class="manual-install-rule" aria-hidden="true">
+            <span class="manual-install-eye">Or, install manually</span>
+          </div>
+
+          <p class="manual-install-lede">
+            Add Flashcards as a custom connector in Claude using the remote MCP server URL:
+          </p>
+
+          <div class="install-link-row" role="group" aria-label="Remote MCP server URL">
+            <span class="install-link-label">MCP URL</span>
+            <span class="install-link-url" data-install-url-text>{data.mcpServerUrl}</span>
+            <button class="install-link-copy" type="button" data-install-url-copy>Copy</button>
+          </div>
+
+          <p class="manual-install-note">
+            In Claude, open <code>Settings → Connectors → Add custom connector</code>, paste the URL above, and approve.
+            <a class="manual-install-docs"
+               data-manual-docs
+               href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
+               target="_blank"
+               rel="noopener">
+              Read Claude's full guide<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </div>
+
+        <aside class="post-sso-reserve" data-reserve-section>
+          <div class="post-sso-reserve-copy">
+            <span class="post-sso-reserve-eye">Lifetime · 100 seats</span>
+            <p>While you're here — <strong>lock in $49 forever</strong> before beta ends.</p>
+          </div>
+          <button class="post-sso-reserve-btn" type="button" data-reserve>
+            Reserve $49 lifetime
+          </button>
+        </aside>
+
+        <div class="post-sso-perf" aria-hidden="true"></div>
+
+        <div class="post-sso-foot">
+          <span class="ident">
+            <span class="ident-dot" aria-hidden="true"></span>
+            <span>Session · live</span>
+            <span class="email" data-user-email>{data.userEmail}</span>
+          </span>
+          <a class="signout" href="/logout">
+            Sign out
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 6h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-4M9 8l-4 4 4 4M5 12h11"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+{/content}
+
+{#scripts}
+<script type="module" src="/post-sso.js?v=1"></script>
+{/scripts}
+{/include}
