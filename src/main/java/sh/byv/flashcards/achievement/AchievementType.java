@@ -1,14 +1,14 @@
-package sh.byv.flashcards.analytics;
+package sh.byv.flashcards.achievement;
 
 import java.util.Locale;
 
-public enum AnalyticsEventType {
+public enum AchievementType {
 
     CONNECTOR_CONNECTED,
     FIRST_DECK_CREATED,
     FIRST_REVIEW_COMPLETED;
 
-    public String getEventType() {
+    public String getEventName() {
         return name().toLowerCase(Locale.ROOT);
     }
 }

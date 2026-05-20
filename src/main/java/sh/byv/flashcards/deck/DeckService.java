@@ -1,7 +1,7 @@
 package sh.byv.flashcards.deck;
 
-import sh.byv.flashcards.analytics.AnalyticsEventType;
-import sh.byv.flashcards.analytics.AnalyticsService;
+import sh.byv.flashcards.achievement.AchievementService;
+import sh.byv.flashcards.achievement.AchievementType;
 import sh.byv.flashcards.exception.NotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -19,14 +19,14 @@ import java.util.Map;
 @AllArgsConstructor
 public class DeckService {
 
-    private final AnalyticsService analyticsService;
+    private final AchievementService achievementService;
     private final DeckRepository deckRepository;
 
     public DeckEntity create(final String userId, final String name) {
         final var deck = new DeckEntity(userId, name);
         deckRepository.persist(deck);
         log.info("Created deck: {}", deck.getId());
-        analyticsService.recordOnce(userId, AnalyticsEventType.FIRST_DECK_CREATED);
+        achievementService.unlock(userId, AchievementType.FIRST_DECK_CREATED);
         return deck;
     }
 
