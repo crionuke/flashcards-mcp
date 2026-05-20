@@ -6,6 +6,8 @@ quarkus:
   oidc:
     token:
       audience: flashcards-mcp
+    mcp:
+      tenant-enabled: false
 flashcards:
   posthog:
     enabled: false

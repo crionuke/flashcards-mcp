@@ -1,0 +1,68 @@
+{#include base}
+{#title}Flashcards — After-class flashcards that build themselves{/title}
+{#canonical}https://flashcards.starters.app/{/canonical}
+{#ogUrl}https://flashcards.starters.app/{/ogUrl}
+
+{#content}
+<!-- ============================================================
+     LANDING: the marketing page. Public, anonymous-friendly.
+     Sign-in click navigates to /post-sso which triggers OIDC.
+     ============================================================ -->
+<div class="landing">
+
+<div class="container">
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">For language learners</div>
+        <h1 class="headline">
+          After-class<br>
+          flashcards that<br>
+          <em>build themselves.</em>
+        </h1>
+        <p class="subhead">
+          Turn your tutor's notes into spaced repetition practice.
+          Works inside Claude — install in 2 minutes.
+        </p>
+        <div class="cta-step">
+          <span class="num">Step 01 / 02</span>
+          <span>Sign in</span>
+        </div>
+        <div class="cta-row">
+          <a href="/post-sso" id="install" class="btn-primary" data-cta="hero" aria-label="Get started with Google">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#fff" d="M21.6 12.227c0-.709-.064-1.39-.182-2.045H12v3.868h5.382a4.6 4.6 0 0 1-1.996 3.018v2.51h3.232c1.89-1.741 2.982-4.305 2.982-7.351z"/>
+              <path fill="#fff" opacity=".9" d="M12 22c2.7 0 4.964-.895 6.618-2.422l-3.232-2.51c-.895.6-2.04.955-3.386.955-2.604 0-4.81-1.758-5.596-4.12H3.064v2.59A9.997 9.997 0 0 0 12 22z"/>
+              <path fill="#fff" opacity=".75" d="M6.404 13.903A6.01 6.01 0 0 1 6.09 12c0-.66.114-1.302.314-1.903V7.507H3.064a9.997 9.997 0 0 0 0 8.986l3.34-2.59z"/>
+              <path fill="#fff" opacity=".6" d="M12 5.977c1.47 0 2.787.505 3.825 1.498l2.868-2.868C16.96 2.99 14.697 2 12 2 8.082 2 4.7 4.252 3.064 7.507l3.34 2.59C7.19 7.735 9.396 5.977 12 5.977z"/>
+            </svg>
+            Get started with Google
+            <span aria-hidden="true" style="opacity:.5;font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:4px;">→</span>
+          </a>
+          <span class="cta-note" data-cta-note>
+            Free during beta.<br>
+            Claude Pro plan required.
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero: real product screenshot -->
+      <div class="chat-card" aria-hidden="true">
+        <img src="/claude1.png"
+             alt="Claude creating a Spanish deck from a tutor's lesson notes"
+             class="product-screen"
+             width="800" height="1024">
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</div><!-- /.landing -->
+{/content}
+
+{#scripts}
+<script type="module" src="/main.js?v=1"></script>
+{/scripts}
+{/include}

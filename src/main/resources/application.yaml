@@ -46,10 +46,28 @@ quarkus:
           policy: authenticated
           methods: POST
   oidc:
-    resource-metadata:
-      enabled: true
+    # Default tenant: web-app code flow for the landing/post-sso pages and
+    # same-origin API calls from the post-sso JS (session cookie auth).
+    application-type: web-app
+    authentication:
+      redirect-path: /post-sso
+      restore-path-after-redirect: false
+    logout:
+      path: /logout
+      post-logout-path: /
+    # Dedicated tenant for the MCP endpoints — bearer-only, so unauthenticated
+    # requests get 401 instead of the code-flow redirect.
+    mcp:
+      tenant-paths:
+        - /mcp/*
+      application-type: service
+      resource-metadata:
+        enabled: true
 
 flashcards:
+  page:
+    connector-install-url: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Flashcards&connectorUrl=https%3A%2F%2Fflashcards.starters.app%2Fmcp
+    mcp-server-url: https://flashcards.starters.app/mcp
   fsrs:
     desired-retention: 0.9
     learning-steps: 1m,10m
