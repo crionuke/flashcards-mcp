@@ -1,0 +1,36 @@
+package sh.byv.flashcards.mdc;
+
+import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.exception.UnauthorizedException;
+import jakarta.annotation.Priority;
+import jakarta.interceptor.AroundInvoke;
+import jakarta.interceptor.Interceptor;
+import jakarta.interceptor.InvocationContext;
+import lombok.AllArgsConstructor;
+import org.slf4j.MDC;
+
+import java.util.UUID;
+
+@WithMdcId
+@Interceptor
+@Priority(Interceptor.Priority.PLATFORM_BEFORE)
+@AllArgsConstructor
+class MdcIdInterceptor {
+
+    private final SecurityService securityService;
+
+    @AroundInvoke
+    Object intercept(final InvocationContext context) throws Exception {
+        MDC.put("mdcId", UUID.randomUUID().toString());
+        try {
+            MDC.put("user", securityService.getUserEmail());
+        } catch (final UnauthorizedException ignored) {
+            MDC.put("user", "unauthorized");
+        }
+        try {
+            return context.proceed();
+        } finally {
+            MDC.clear();
+        }
+    }
+}

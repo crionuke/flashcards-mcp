@@ -247,7 +247,7 @@
         "attributes" : { }
       } ],
       "mcp-inspector" : [ ],
-      "flashcards-mcp" : [ ],
+      "flashcards" : [ ],
       "security-admin-console" : [ ],
       "admin-cli" : [ ],
       "account-console" : [ ],
@@ -544,7 +544,7 @@
     "optionalClientScopes" : [ "address", "phone", "organization", "offline_access", "microprofile-jwt" ]
   }, {
     "id" : "36a6124c-fd77-4a79-9979-fbf97aff5dde",
-    "clientId" : "flashcards-mcp",
+    "clientId" : "flashcards",
     "name" : "",
     "description" : "",
     "rootUrl" : "",
@@ -554,7 +554,7 @@
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "secret" : "flashcards-mcp",
+    "secret" : "flashcards",
     "redirectUris" : [ "http://localhost:8080/post-sso" ],
     "webOrigins" : [ "/*" ],
     "notBefore" : 0,
@@ -624,7 +624,7 @@
     "nodeReRegistrationTimeout" : -1,
     "protocolMappers" : [ {
       "id" : "69441073-b008-4f4f-8fb1-5a63ada8bfc8",
-      "name" : "flashcards-mcp-audience",
+      "name" : "flashcards-audience",
       "protocol" : "openid-connect",
       "protocolMapper" : "oidc-audience-mapper",
       "consentRequired" : false,
@@ -633,7 +633,7 @@
         "lightweight.claim" : "false",
         "introspection.token.claim" : "true",
         "access.token.claim" : "true",
-        "included.custom.audience" : "flashcards-mcp",
+        "included.custom.audience" : "flashcards",
         "userinfo.token.claim" : "false"
       }
     } ],

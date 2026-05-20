@@ -7,18 +7,18 @@ quarkus:
   container-image:
     registry: ghcr.io
     group: crionuke
-    name: flashcards-mcp
+    name: flashcards
     tag: latest
     additional-tags: ${quarkus.application.version}
     build: true
   log:
     file:
       enable: false
-      path: flashcards-mcp.log
+      path: flashcards.log
     console:
       format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%X{mdcId}] [%X{user}] [%c{2.}] (%t) %s%e%n"
     category:
-      "sh.byv.flashcards.mcp":
+      "sh.byv.flashcards":
         level: INFO
   datasource:
     db-kind: postgresql
