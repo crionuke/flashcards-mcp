@@ -11,6 +11,8 @@ quarkus:
     client-id: ${AUTH_CLIENT_ID}
     credentials:
       secret: ${AUTH_CLIENT_SECRET}
+    authentication:
+      force-redirect-https-scheme: true
     mcp:
       roles:
         role-claim-path: ${quarkus.oidc.roles.role-claim-path}
