@@ -19,9 +19,5 @@ class WaitlistEntity {
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
     @Column(nullable = false)
-    private String type;
-    @Column(nullable = false)
     private String email;
-    @Column(nullable = false)
-    private boolean processed;
 }

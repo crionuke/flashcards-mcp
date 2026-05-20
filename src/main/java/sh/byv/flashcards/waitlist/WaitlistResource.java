@@ -1,10 +1,9 @@
 package sh.byv.flashcards.waitlist;
 
+import io.quarkus.security.Authenticated;
 import sh.byv.flashcards.security.SecurityService;
-import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
@@ -22,18 +21,10 @@ public class WaitlistResource {
     private final SecurityService securityService;
 
     @POST
-    @PermitAll
-    public Response register(@Valid WaitlistRequest request) {
-        waitlistService.register(request.type(), request.email());
-        return Response.status(Response.Status.CREATED).build();
-    }
-
-    @POST
-    @Path("/me")
-    @RolesAllowed("**")
-    public Response registerMe(@Valid WaitlistMeRequest request) {
-        String email = securityService.getUserEmail();
-        waitlistService.register(request.type(), email);
+    @Authenticated
+    public Response register() {
+        final String email = securityService.getUserEmail();
+        waitlistService.register(email);
         return Response.status(Response.Status.CREATED).build();
     }
 }

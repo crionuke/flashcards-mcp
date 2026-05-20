@@ -6,7 +6,7 @@ import java.util.Optional;
 
 @ApplicationScoped
 class WaitlistRepository implements PanacheRepository<WaitlistEntity> {
-    Optional<WaitlistEntity> findByTypeAndEmail(String type, String email) {
-        return find("type = ?1 and email = ?2", type, email).firstResultOptional();
+    Optional<WaitlistEntity> findByEmail(final String email) {
+        return find("email = ?1", email).firstResultOptional();
     }
 }

@@ -35,9 +35,7 @@ create table if not exists flashcards_analytics_event (
 
 create table if not exists flashcards_waitlist (
     id         bigint generated always as identity primary key,
-    type       varchar(255) not null,
     email      varchar(255) not null,
-    processed  boolean not null default false,
     created_at timestamp with time zone not null default now(),
-    constraint uq_waitlist_type_email unique (type, email)
+    constraint uq_waitlist_email unique (email)
 );

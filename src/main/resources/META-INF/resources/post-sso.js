@@ -4,8 +4,7 @@
 // rather than a JS-managed bearer token. Sign-out is a plain link to /logout
 // which Quarkus handles via RP-initiated logout.
 
-const WAITLIST_ME_URL = '/api/waitlist/me';
-const WAITLIST_TYPE = 'flashcards_reserve';
+const WAITLIST_URL = '/api/waitlist';
 
 const escapeHtml = s => String(s).replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,7 +82,7 @@ if (docsLink) {
   docsLink.addEventListener('click', () => track('manual_install_docs_clicked'));
 }
 
-// Reserve $49 lifetime: POSTs to /api/waitlist/me. The endpoint uses
+// Reserve $49 lifetime: POSTs to /api/waitlist. The endpoint uses
 // @RolesAllowed("**"); under hybrid OIDC, the same-origin session cookie
 // authenticates this request — no bearer token needed.
 const reserveBtn = document.querySelector('[data-reserve]');
@@ -94,11 +93,9 @@ if (reserveBtn) {
     reserveBtn.disabled = true;
     reserveBtn.textContent = 'Reserving…';
     try {
-      const res = await fetch(WAITLIST_ME_URL, {
+      const res = await fetch(WAITLIST_URL, {
         method: 'POST',
         credentials: 'same-origin',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: WAITLIST_TYPE }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       reserveBtn.classList.add('reserved');

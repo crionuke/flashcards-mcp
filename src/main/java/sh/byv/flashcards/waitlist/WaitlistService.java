@@ -15,15 +15,13 @@ class WaitlistService {
     private final WaitlistRepository waitlistRepository;
 
     @Transactional
-    void register(String type, String email) {
-        if (waitlistRepository.findByTypeAndEmail(type, email).isEmpty()) {
-            WaitlistEntity entity = new WaitlistEntity();
+    void register(final String email) {
+        if (waitlistRepository.findByEmail(email).isEmpty()) {
+            final var entity = new WaitlistEntity();
             entity.setCreatedAt(OffsetDateTime.now(ZoneOffset.UTC));
-            entity.setType(type);
             entity.setEmail(email);
-            entity.setProcessed(false);
             waitlistRepository.persist(entity);
-            log.info("Registered waitlist entry: {}/{}", type, email);
+            log.info("Registered waitlist entry: {}", email);
         }
     }
 }

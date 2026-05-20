@@ -37,14 +37,6 @@ quarkus:
         authenticated:
           paths: /mcp/*
           policy: authenticated
-        permit-all:
-          paths: /api/waitlist
-          policy: permit
-          methods: POST
-        authenticated-me:
-          paths: /api/waitlist/me
-          policy: authenticated
-          methods: POST
   oidc:
     # Default tenant: web-app code flow for the landing/post-sso pages and
     # same-origin API calls from the post-sso JS (session cookie auth).
