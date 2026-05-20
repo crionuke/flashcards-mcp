@@ -1,4 +1,4 @@
-package sh.byv.flashcards.analytics;
+package sh.byv.flashcards.achievement;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,8 +18,8 @@ import java.time.OffsetDateTime;
 @Setter
 @Entity
 @NoArgsConstructor
-@Table(name = "flashcards_analytics_event")
-public class AnalyticsEventEntity {
+@Table(name = "flashcards_achievement")
+public class AchievementEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,5 +33,5 @@ public class AnalyticsEventEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
-    private AnalyticsEventType type;
+    private AchievementType type;
 }

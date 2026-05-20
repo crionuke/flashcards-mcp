@@ -1,14 +1,14 @@
-package sh.byv.flashcards.analytics;
+package sh.byv.flashcards.achievement;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
-class AnalyticsEventRepository implements PanacheRepository<AnalyticsEventEntity> {
+class AchievementRepository implements PanacheRepository<AchievementEntity> {
 
-    boolean recordIfFirst(final String userId, final AnalyticsEventType type) {
+    boolean unlock(final String userId, final AchievementType type) {
         final var rows = getEntityManager().createNativeQuery(
-                        "insert into flashcards_analytics_event (user_id, type) "
+                        "insert into flashcards_achievement (user_id, type) "
                                 + "values (?1, ?2) on conflict (user_id, type) do nothing")
                 .setParameter(1, userId)
                 .setParameter(2, type.name())

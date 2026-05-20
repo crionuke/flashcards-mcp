@@ -25,12 +25,12 @@ create table if not exists flashcards_card (
     constraint fk_card_deck foreign key (deck_id) references flashcards_deck (id) on delete cascade on update restrict
 );
 
-create table if not exists flashcards_analytics_event (
+create table if not exists flashcards_achievement (
     id         bigint generated always as identity primary key,
     user_id    varchar(255) not null,
     type       varchar(255) not null,
     created_at timestamp with time zone not null default now(),
-    constraint uq_analytics_event_user_event unique (user_id, type)
+    constraint uq_achievement_user_type unique (user_id, type)
 );
 
 create table if not exists flashcards_waitlist (
