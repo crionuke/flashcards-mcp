@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.page.postsso;
+package sh.byv.flashcards.page.postsso;
 
-import sh.byv.flashcards.mcp.page.PageData;
+import sh.byv.flashcards.page.PageData;
 
 public class PostSsoData extends PageData {
 

@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.posthog;
+package sh.byv.flashcards.posthog;
 
 import io.smallrye.config.ConfigMapping;
 

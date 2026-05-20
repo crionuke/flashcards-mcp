@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.mcp.card.deletecards;
+package sh.byv.flashcards.mcp.card.deletecards;
 
-import sh.byv.flashcards.mcp.card.CardService;
+import sh.byv.flashcards.card.CardService;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
 

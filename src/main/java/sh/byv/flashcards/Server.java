@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp;
+package sh.byv.flashcards;
 
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.annotations.QuarkusMain;

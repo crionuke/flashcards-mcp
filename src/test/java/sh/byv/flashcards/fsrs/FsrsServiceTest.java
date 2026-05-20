@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.fsrs;
+package sh.byv.flashcards.fsrs;
 
-import sh.byv.flashcards.mcp.card.CardEntity;
-import sh.byv.flashcards.mcp.card.CardState;
+import sh.byv.flashcards.card.CardEntity;
+import sh.byv.flashcards.card.CardState;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;

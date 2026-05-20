@@ -1,14 +1,14 @@
-package sh.byv.flashcards.mcp.mcp.card;
+package sh.byv.flashcards.mcp.card;
 
-import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
-import sh.byv.flashcards.mcp.mcp.card.createcards.CreateCardsTool;
-import sh.byv.flashcards.mcp.mcp.card.createcards.CreateCardsResponse;
-import sh.byv.flashcards.mcp.mcp.card.deletecards.DeleteCardsTool;
-import sh.byv.flashcards.mcp.mcp.card.deletecards.DeleteCardsResponse;
-import sh.byv.flashcards.mcp.mcp.card.listcards.ListCardsTool;
-import sh.byv.flashcards.mcp.mcp.card.listcards.ListCardsResponse;
-import sh.byv.flashcards.mcp.mdc.WithMdcId;
+import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.mcp.card.createcards.NewCard;
+import sh.byv.flashcards.mcp.card.createcards.CreateCardsTool;
+import sh.byv.flashcards.mcp.card.createcards.CreateCardsResponse;
+import sh.byv.flashcards.mcp.card.deletecards.DeleteCardsTool;
+import sh.byv.flashcards.mcp.card.deletecards.DeleteCardsResponse;
+import sh.byv.flashcards.mcp.card.listcards.ListCardsTool;
+import sh.byv.flashcards.mcp.card.listcards.ListCardsResponse;
+import sh.byv.flashcards.mdc.WithMdcId;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
 import io.quarkiverse.mcp.server.WrapBusinessError;

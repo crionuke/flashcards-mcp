@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.page.mainpage;
+package sh.byv.flashcards.page.mainpage;
 
-import sh.byv.flashcards.mcp.page.PageData;
+import sh.byv.flashcards.page.PageData;
 
 public class MainData extends PageData {
 }

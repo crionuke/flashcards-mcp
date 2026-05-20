@@ -1,13 +1,13 @@
-package sh.byv.flashcards.mcp.mcp.deck;
+package sh.byv.flashcards.mcp.deck;
 
-import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.createdeck.CreateDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckTool;
-import sh.byv.flashcards.mcp.mcp.deck.deletedeck.DeleteDeckResponse;
-import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksTool;
-import sh.byv.flashcards.mcp.mcp.deck.listdecks.ListDecksResponse;
-import sh.byv.flashcards.mcp.mdc.WithMdcId;
+import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.mcp.deck.createdeck.CreateDeckTool;
+import sh.byv.flashcards.mcp.deck.createdeck.CreateDeckResponse;
+import sh.byv.flashcards.mcp.deck.deletedeck.DeleteDeckTool;
+import sh.byv.flashcards.mcp.deck.deletedeck.DeleteDeckResponse;
+import sh.byv.flashcards.mcp.deck.listdecks.ListDecksTool;
+import sh.byv.flashcards.mcp.deck.listdecks.ListDecksResponse;
+import sh.byv.flashcards.mdc.WithMdcId;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
 import io.quarkiverse.mcp.server.WrapBusinessError;

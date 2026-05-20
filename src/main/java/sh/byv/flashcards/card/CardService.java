@@ -1,13 +1,13 @@
-package sh.byv.flashcards.mcp.card;
+package sh.byv.flashcards.card;
 
-import sh.byv.flashcards.mcp.analytics.AnalyticsEventType;
-import sh.byv.flashcards.mcp.analytics.AnalyticsService;
-import sh.byv.flashcards.mcp.deck.DeckService;
-import sh.byv.flashcards.mcp.exception.BadRequestException;
-import sh.byv.flashcards.mcp.exception.NotFoundException;
-import sh.byv.flashcards.mcp.fsrs.FsrsService;
-import sh.byv.flashcards.mcp.fsrs.Rating;
-import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
+import sh.byv.flashcards.analytics.AnalyticsEventType;
+import sh.byv.flashcards.analytics.AnalyticsService;
+import sh.byv.flashcards.deck.DeckService;
+import sh.byv.flashcards.exception.BadRequestException;
+import sh.byv.flashcards.exception.NotFoundException;
+import sh.byv.flashcards.fsrs.FsrsService;
+import sh.byv.flashcards.fsrs.Rating;
+import sh.byv.flashcards.mcp.card.createcards.NewCard;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;

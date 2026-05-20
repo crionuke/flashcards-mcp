@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.analytics;
+package sh.byv.flashcards.analytics;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;

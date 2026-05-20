@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.mcp.card.createcards;
+package sh.byv.flashcards.mcp.card.createcards;
 
-import sh.byv.flashcards.mcp.card.CardEntity;
+import sh.byv.flashcards.card.CardEntity;
 
 import java.util.List;
 

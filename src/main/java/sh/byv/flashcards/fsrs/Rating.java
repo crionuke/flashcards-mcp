@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.fsrs;
+package sh.byv.flashcards.fsrs;
 
 public enum Rating {
     AGAIN,

@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.mdc;
+package sh.byv.flashcards.mdc;
 
-import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.exception.UnauthorizedException;
+import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.exception.UnauthorizedException;
 import jakarta.annotation.Priority;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;

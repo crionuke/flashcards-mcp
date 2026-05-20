@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.fsrs;
+package sh.byv.flashcards.fsrs;
 
-import sh.byv.flashcards.mcp.card.CardEntity;
-import sh.byv.flashcards.mcp.card.CardState;
+import sh.byv.flashcards.card.CardEntity;
+import sh.byv.flashcards.card.CardState;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

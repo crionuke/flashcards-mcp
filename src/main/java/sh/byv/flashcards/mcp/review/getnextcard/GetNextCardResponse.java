@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.mcp.review.getnextcard;
+package sh.byv.flashcards.mcp.review.getnextcard;
 
-import sh.byv.flashcards.mcp.card.CardEntity;
+import sh.byv.flashcards.card.CardEntity;
 
 import java.time.OffsetDateTime;
 

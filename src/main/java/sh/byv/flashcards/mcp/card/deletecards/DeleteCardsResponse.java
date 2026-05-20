@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.card.deletecards;
+package sh.byv.flashcards.mcp.card.deletecards;
 
 public record DeleteCardsResponse(boolean deleted) {
 }

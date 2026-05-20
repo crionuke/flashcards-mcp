@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mcp.card.createcards;
+package sh.byv.flashcards.mcp.card.createcards;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

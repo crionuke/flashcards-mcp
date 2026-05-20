@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.mcp.review.getnextcard;
+package sh.byv.flashcards.mcp.review.getnextcard;
 
-import sh.byv.flashcards.mcp.card.CardService;
-import sh.byv.flashcards.mcp.exception.NotFoundException;
+import sh.byv.flashcards.card.CardService;
+import sh.byv.flashcards.exception.NotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
 

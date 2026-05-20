@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.analytics;
+package sh.byv.flashcards.analytics;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

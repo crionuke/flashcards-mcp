@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.mcp.card.listcards;
+package sh.byv.flashcards.mcp.card.listcards;
 
-import sh.byv.flashcards.mcp.card.CardEntity;
-import sh.byv.flashcards.mcp.card.CardState;
+import sh.byv.flashcards.card.CardEntity;
+import sh.byv.flashcards.card.CardState;
 
 import java.time.OffsetDateTime;
 import java.util.List;

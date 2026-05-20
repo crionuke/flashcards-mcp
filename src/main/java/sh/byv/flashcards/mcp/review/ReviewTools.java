@@ -1,12 +1,12 @@
-package sh.byv.flashcards.mcp.mcp.review;
+package sh.byv.flashcards.mcp.review;
 
-import sh.byv.flashcards.mcp.security.SecurityService;
-import sh.byv.flashcards.mcp.fsrs.Rating;
-import sh.byv.flashcards.mcp.mcp.review.getnextcard.GetNextCardTool;
-import sh.byv.flashcards.mcp.mcp.review.getnextcard.GetNextCardResponse;
-import sh.byv.flashcards.mcp.mcp.review.reviewcard.ReviewCardTool;
-import sh.byv.flashcards.mcp.mcp.review.reviewcard.ReviewCardResponse;
-import sh.byv.flashcards.mcp.mdc.WithMdcId;
+import sh.byv.flashcards.security.SecurityService;
+import sh.byv.flashcards.fsrs.Rating;
+import sh.byv.flashcards.mcp.review.getnextcard.GetNextCardTool;
+import sh.byv.flashcards.mcp.review.getnextcard.GetNextCardResponse;
+import sh.byv.flashcards.mcp.review.reviewcard.ReviewCardTool;
+import sh.byv.flashcards.mcp.review.reviewcard.ReviewCardResponse;
+import sh.byv.flashcards.mdc.WithMdcId;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolArg;
 import io.quarkiverse.mcp.server.WrapBusinessError;

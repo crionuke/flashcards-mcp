@@ -1,4 +1,4 @@
-# flashcards-mcp
+# flashcards
 
 ## Rules
 

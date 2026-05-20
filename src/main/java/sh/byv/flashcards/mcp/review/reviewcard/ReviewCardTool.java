@@ -1,8 +1,8 @@
-package sh.byv.flashcards.mcp.mcp.review.reviewcard;
+package sh.byv.flashcards.mcp.review.reviewcard;
 
-import sh.byv.flashcards.mcp.card.CardService;
-import sh.byv.flashcards.mcp.fsrs.Rating;
-import sh.byv.flashcards.mcp.mcp.review.getnextcard.GetNextCardResponse;
+import sh.byv.flashcards.card.CardService;
+import sh.byv.flashcards.fsrs.Rating;
+import sh.byv.flashcards.mcp.review.getnextcard.GetNextCardResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;
 

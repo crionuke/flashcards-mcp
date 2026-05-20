@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.page.mainpage;
+package sh.byv.flashcards.page.mainpage;
 
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;

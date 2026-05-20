@@ -1,7 +1,7 @@
-package sh.byv.flashcards.mcp.mcp.deck.listdecks;
+package sh.byv.flashcards.mcp.deck.listdecks;
 
-import sh.byv.flashcards.mcp.deck.DeckCardCount;
-import sh.byv.flashcards.mcp.deck.DeckEntity;
+import sh.byv.flashcards.deck.DeckCardCount;
+import sh.byv.flashcards.deck.DeckEntity;
 
 import java.time.OffsetDateTime;
 import java.util.List;

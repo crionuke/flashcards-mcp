@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.waitlist;
+package sh.byv.flashcards.waitlist;
 
 import jakarta.persistence.*;
 import lombok.Getter;

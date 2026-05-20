@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.deck;
+package sh.byv.flashcards.deck;
 
 import io.quarkus.hibernate.orm.panache.common.ProjectedFieldName;
 

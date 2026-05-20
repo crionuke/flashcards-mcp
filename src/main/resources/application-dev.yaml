@@ -14,12 +14,12 @@ quarkus:
       origins: http://localhost:6274
   oidc:
     auth-server-url: http://localhost:8001/realms/flashcards
-    client-id: flashcards-mcp
+    client-id: flashcards
     credentials:
-      secret: flashcards-mcp
+      secret: flashcards
     mcp:
       token:
-        audience: flashcards-mcp
+        audience: flashcards
       auth-server-url: ${quarkus.oidc.auth-server-url}
       client-id: ${quarkus.oidc.client-id}
       credentials:

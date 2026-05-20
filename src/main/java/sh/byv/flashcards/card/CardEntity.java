@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.card;
+package sh.byv.flashcards.card;
 
-import sh.byv.flashcards.mcp.deck.DeckEntity;
+import sh.byv.flashcards.deck.DeckEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

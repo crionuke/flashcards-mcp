@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.security;
+package sh.byv.flashcards.security;
 
-import sh.byv.flashcards.mcp.exception.UnauthorizedException;
+import sh.byv.flashcards.exception.UnauthorizedException;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.enterprise.context.ApplicationScoped;
 import lombok.AllArgsConstructor;

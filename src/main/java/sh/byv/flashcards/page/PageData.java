@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.page;
+package sh.byv.flashcards.page;
 
 public class PageData {
 

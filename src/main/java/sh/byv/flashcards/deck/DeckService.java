@@ -1,8 +1,8 @@
-package sh.byv.flashcards.mcp.deck;
+package sh.byv.flashcards.deck;
 
-import sh.byv.flashcards.mcp.analytics.AnalyticsEventType;
-import sh.byv.flashcards.mcp.analytics.AnalyticsService;
-import sh.byv.flashcards.mcp.exception.NotFoundException;
+import sh.byv.flashcards.analytics.AnalyticsEventType;
+import sh.byv.flashcards.analytics.AnalyticsService;
+import sh.byv.flashcards.exception.NotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;

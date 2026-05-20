@@ -1,10 +1,10 @@
-package sh.byv.flashcards.mcp.analytics;
+package sh.byv.flashcards.analytics;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import sh.byv.flashcards.mcp.posthog.PosthogService;
+import sh.byv.flashcards.posthog.PosthogService;
 
 @Slf4j
 @Transactional

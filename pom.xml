@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>sh.byv</groupId>
-    <artifactId>flashcards-mcp</artifactId>
+    <artifactId>flashcards</artifactId>
     <version>main-SNAPSHOT</version>
 
     <packaging>quarkus</packaging>

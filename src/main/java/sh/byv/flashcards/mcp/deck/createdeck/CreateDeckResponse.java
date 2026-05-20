@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.mcp.deck.createdeck;
+package sh.byv.flashcards.mcp.deck.createdeck;
 
-import sh.byv.flashcards.mcp.deck.DeckEntity;
+import sh.byv.flashcards.deck.DeckEntity;
 
 public record CreateDeckResponse(long id) {
 

@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.analytics;
+package sh.byv.flashcards.analytics;
 
 import java.util.Locale;
 

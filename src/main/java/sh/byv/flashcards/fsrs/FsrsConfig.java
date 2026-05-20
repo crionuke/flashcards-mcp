@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.fsrs;
+package sh.byv.flashcards.fsrs;
 
 import io.smallrye.config.ConfigMapping;
 import io.smallrye.config.WithDefault;

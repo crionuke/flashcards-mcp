@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.exception;
+package sh.byv.flashcards.exception;
 
 public class BadRequestException extends RuntimeException {
 

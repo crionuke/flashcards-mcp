@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.page.postsso;
+package sh.byv.flashcards.page.postsso;
 
 import io.quarkus.qute.CheckedTemplate;
 import io.quarkus.qute.TemplateInstance;
@@ -10,8 +10,8 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import sh.byv.flashcards.mcp.page.PageConfig;
-import sh.byv.flashcards.mcp.security.SecurityService;
+import sh.byv.flashcards.page.PageConfig;
+import sh.byv.flashcards.security.SecurityService;
 
 @Slf4j
 @Path("/post-sso")

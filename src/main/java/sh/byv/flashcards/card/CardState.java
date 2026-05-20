@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.card;
+package sh.byv.flashcards.card;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

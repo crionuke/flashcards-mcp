@@ -1,9 +1,9 @@
-package sh.byv.flashcards.mcp.mcp.card.deletecards;
+package sh.byv.flashcards.mcp.card.deletecards;
 
-import sh.byv.flashcards.mcp.card.CardService;
-import sh.byv.flashcards.mcp.deck.DeckService;
-import sh.byv.flashcards.mcp.exception.NotFoundException;
-import sh.byv.flashcards.mcp.mcp.card.createcards.NewCard;
+import sh.byv.flashcards.card.CardService;
+import sh.byv.flashcards.deck.DeckService;
+import sh.byv.flashcards.exception.NotFoundException;
+import sh.byv.flashcards.mcp.card.createcards.NewCard;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

@@ -1,6 +1,6 @@
-package sh.byv.flashcards.mcp.waitlist;
+package sh.byv.flashcards.waitlist;
 
-import sh.byv.flashcards.mcp.security.SecurityService;
+import sh.byv.flashcards.security.SecurityService;
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;

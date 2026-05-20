@@ -1,4 +1,4 @@
-package sh.byv.flashcards.mcp.mdc;
+package sh.byv.flashcards.mdc;
 
 import jakarta.interceptor.InterceptorBinding;
 
