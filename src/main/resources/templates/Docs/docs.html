@@ -1,0 +1,517 @@
+{#include base}
+{#title}Flashcards — MCP Server Documentation{/title}
+{#metaDescription}Documentation for the Flashcards MCP server. Set up the connector in Claude, browse the tools it exposes, and self-serve troubleshooting.{/metaDescription}
+{#canonical}https://flashcards.starters.app/docs{/canonical}
+{#ogUrl}https://flashcards.starters.app/docs{/ogUrl}
+{#ogTitle}Flashcards — MCP Server Documentation{/ogTitle}
+{#ogDescription}Set up Flashcards in Claude, browse the tools the connector exposes, and self-serve troubleshooting.{/ogDescription}
+
+{#content}
+<!-- ============================================================
+     DOCS: the working manual for the Flashcards MCP server.
+     Public — readable both signed-in and out. Pulls the manual
+     install language from /post-sso so users who land here cold
+     can install the connector without bouncing through SSO.
+     ============================================================ -->
+<main>
+<div class="container">
+
+  <!-- ============== HERO ============== -->
+  <section class="docs-hero" aria-labelledby="docs-title">
+    <div class="docs-hero-eye">
+      Documentation
+      <span class="slash">/</span>
+      MCP Server v1
+    </div>
+    <h1 id="docs-title">
+      Flashcards <em>connector</em><br>
+      for Claude.
+    </h1>
+    <p class="docs-hero-lede">
+      Flashcards is a <strong>remote MCP server</strong> that lets Claude turn anything you paste — a tutor's notes, a
+      page of vocabulary, a chapter summary — into spaced-repetition decks, and then quiz you back. This page is the
+      working manual: install it, see what the model can do with it, and self-serve when something looks off.
+    </p>
+
+    <dl class="docs-meta" aria-label="Document metadata">
+      <div class="item"><dt>Server</dt><dd>flashcards.starters.app</dd></div>
+      <div class="item"><dt>Transport</dt><dd>Streamable HTTP</dd></div>
+      <div class="item"><dt>Auth</dt><dd>OAuth · Google</dd></div>
+      <div class="item"><dt>Tools</dt><dd>8 exposed</dd></div>
+      <div class="item"><dt>Status</dt><dd>Beta · free</dd></div>
+      <div class="item"><dt>Operator</dt><dd>byvshev.dev</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============== LAYOUT ============== -->
+  <div class="docs-layout">
+
+    <!-- ============== TOC ============== -->
+    <aside class="docs-toc" aria-label="Sections">
+      <div class="docs-toc-card">
+        <span class="docs-toc-eye">Table of contents</span>
+        <ol>
+          <li><a href="#install">Install in Claude</a></li>
+          <li><a href="#what">What it does</a></li>
+          <li><a href="#tools">Tools reference</a></li>
+          <li><a href="#auth">Auth &amp; sessions</a></li>
+          <li><a href="#debug">Debug &amp; troubleshooting</a></li>
+          <li><a href="#privacy">Data &amp; privacy</a></li>
+          <li><a href="#support">Get support</a></li>
+        </ol>
+        <div class="docs-toc-foot">
+          <a href="mailto:contact@byvshev.dev">
+            Email maintainer
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============== BODY ============== -->
+    <div class="docs-body">
+
+      <!-- ============== 01 INSTALL ============== -->
+      <section class="docs-section" id="install" aria-labelledby="install-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">01</span>
+            <span class="stamp-tag">install</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">Setup · 2 minutes</span>
+            <h2 id="install-h">Install in Claude.</h2>
+          </div>
+        </header>
+
+        <p>
+          Flashcards is a remote MCP server, so installation is just adding a custom connector in Claude and approving
+          it. There is nothing to download and no command line. Two routes are supported — the one-click button (after
+          signing in on this site) or a manual install with the URL below.
+        </p>
+
+        <h3 class="docs-h3">Manual install</h3>
+        <p>
+          Add Flashcards as a custom connector in Claude using the remote MCP server URL:
+        </p>
+
+        <div class="docs-url-row" role="group" aria-label="Remote MCP server URL">
+          <span class="label">MCP URL</span>
+          <span class="url" data-mcp-url-text>{data.mcpServerUrl}</span>
+          <button class="copy" type="button" data-mcp-url-copy>Copy</button>
+        </div>
+
+        <ol class="docs-steps">
+          <li>
+            In Claude, open <code>Customize</code> → <code>Connectors</code>, then click the <code>+</code> button and
+            choose <code>Add custom connector</code>.
+            <span class="step-meta">Web, desktop, and the iOS / Android apps all expose this menu.</span>
+          </li>
+          <li>
+            Paste <strong>{data.mcpServerUrl}</strong> as the server URL, give it a name (e.g. <em>Flashcards</em>),
+            and click <code>Add</code>.
+            <span class="step-meta">No <em>Advanced settings</em> needed — the server handles its own OAuth.</span>
+          </li>
+          <li>
+            Claude opens the OAuth window. <strong>Sign in with Google</strong> and approve the requested scopes.
+            <span class="step-meta">Claude never sees your password — the token comes back via OAuth.</span>
+          </li>
+          <li>
+            Open or start a chat, click the <code>+</code> in the lower-left of the composer, choose
+            <code>Connectors</code>, and toggle <em>Flashcards</em> on for that conversation.
+          </li>
+          <li>
+            Ask Claude: <em>"Build a deck from these notes."</em> Paste the notes; the model will call
+            <code>createDeck</code> + <code>createCards</code> automatically.
+          </li>
+        </ol>
+
+        <div class="docs-callout note" role="note">
+          <strong>Plan availability.</strong>
+          Custom connectors are available on every Claude plan — <em>Free</em> (one connector max), <em>Pro</em>,
+          <em>Max</em>, <em>Team</em>, and <em>Enterprise</em>. On <em>Team</em> / <em>Enterprise</em>, only
+          organization Owners can add a connector; members then enable it from
+          <code>Customize → Connectors</code>. Custom connectors are in beta on Anthropic's side, per their
+          <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">official guide<span class="arrow" aria-hidden="true">↗</span></a>.
+        </div>
+
+        <h3 class="docs-h3">One-click install</h3>
+        <p>
+          If you'd rather not paste a URL: sign in on the marketing page and Claude will be handed a
+          pre-filled install link.
+          <a href="/post-sso">Take the one-click route<span class="arrow" aria-hidden="true">→</span></a>.
+        </p>
+      </section>
+
+      <!-- ============== 02 WHAT IT DOES ============== -->
+      <section class="docs-section" id="what" aria-labelledby="what-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">02</span>
+            <span class="stamp-tag">scope</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">Capabilities</span>
+            <h2 id="what-h">What it does.</h2>
+          </div>
+        </header>
+
+        <p>
+          The connector exposes two surfaces to the model: <strong>authoring</strong> (build decks and cards from raw
+          source material) and <strong>practice</strong> (pull the next due card, grade your recall, advance the
+          schedule). Scheduling is handled server-side by the
+          <a href="https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler" target="_blank" rel="noopener">FSRS algorithm<span class="arrow" aria-hidden="true">↗</span></a>
+          — Claude only asks for the next card and reports back how well you did.
+        </p>
+
+        <ul>
+          <li><strong>Authoring.</strong> Paste a tutor's notes, a glossary, a chapter — Claude reads, splits, and writes the cards.</li>
+          <li><strong>Practice.</strong> Ask Claude to quiz you; it pulls one card at a time, scores your answer, and moves on.</li>
+          <li><strong>Library.</strong> List, rename, and delete decks. Cards are scoped to the signed-in Google account.</li>
+          <li><strong>Persistence.</strong> Your decks live in Postgres in the EU (Frankfurt). They're not regenerated each session.</li>
+        </ul>
+
+        <div class="docs-callout">
+          <strong>Out of scope.</strong>
+          The connector does not import from Anki, does not sync to other apps, and does not expose review history as a
+          tool (only the next-due card). If your workflow needs any of those, email
+          <a href="mailto:contact@byvshev.dev">contact@byvshev.dev</a> — these are on the shortlist.
+        </div>
+      </section>
+
+      <!-- ============== 03 TOOLS REFERENCE ============== -->
+      <section class="docs-section" id="tools" aria-labelledby="tools-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">03</span>
+            <span class="stamp-tag">tools</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">8 tools · grouped</span>
+            <h2 id="tools-h">Tools reference.</h2>
+          </div>
+        </header>
+
+        <p>
+          Claude picks which tool to call from natural language; you should rarely need to name them. The list below is
+          for when you're auditing what the model did, or writing prompts that nudge it toward a specific shape.
+        </p>
+
+        <h3 class="docs-h3">Decks</h3>
+        <div class="docs-tools">
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">createDeck</span>
+              <span class="verb write">write</span>
+            </div>
+            <p>Create a new flashcard deck under your account.</p>
+            <div class="args">
+              <span class="a-name">name</span><span class="a-sep">·</span><span class="a-type">string ≤ 255</span>
+            </div>
+          </article>
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">listDecks</span>
+              <span class="verb read">read</span>
+            </div>
+            <p>List every deck you own, with card counts.</p>
+            <div class="args">— no args —</div>
+          </article>
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">deleteDeck</span>
+              <span class="verb write">write</span>
+            </div>
+            <p>Delete a deck and every card inside it. Irreversible.</p>
+            <div class="args">
+              <span class="a-name">deckId</span><span class="a-sep">·</span><span class="a-type">long &gt; 0</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="docs-h3">Cards</h3>
+        <div class="docs-tools">
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">createCards</span>
+              <span class="verb write">write</span>
+            </div>
+            <p>Create up to 100 cards in a deck in one transaction.</p>
+            <div class="args">
+              <span class="a-name">deckId</span><span class="a-sep">·</span><span class="a-type">long</span>
+              <br><span class="a-name">cards[]</span><span class="a-sep">·</span><span class="a-type">&#123; front, back &#125;</span>
+            </div>
+          </article>
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">listCards</span>
+              <span class="verb read">read</span>
+            </div>
+            <p>List every card in a deck, including review state.</p>
+            <div class="args">
+              <span class="a-name">deckId</span><span class="a-sep">·</span><span class="a-type">long</span>
+            </div>
+          </article>
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">deleteCards</span>
+              <span class="verb write">write</span>
+            </div>
+            <p>Delete one or more cards by ID. Idempotent.</p>
+            <div class="args">
+              <span class="a-name">cardIds[]</span><span class="a-sep">·</span><span class="a-type">long, ≤ 100</span>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="docs-h3">Review</h3>
+        <div class="docs-tools">
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">getNextCard</span>
+              <span class="verb read">read</span>
+            </div>
+            <p>Return the next card due for review in a deck.</p>
+            <div class="args">
+              <span class="a-name">deckId</span><span class="a-sep">·</span><span class="a-type">long</span>
+            </div>
+          </article>
+          <article class="docs-tool-card">
+            <div class="docs-tool-card-head">
+              <span class="name">reviewCard</span>
+              <span class="verb write">write</span>
+            </div>
+            <p>Grade a card; FSRS schedules the next interval; the next due card is returned.</p>
+            <div class="args">
+              <span class="a-name">cardId</span><span class="a-sep">·</span><span class="a-type">long</span>
+              <br><span class="a-name">rating</span><span class="a-sep">·</span><span class="a-type">AGAIN | GOOD | EASY</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============== 04 AUTH & SESSIONS ============== -->
+      <section class="docs-section" id="auth" aria-labelledby="auth-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">04</span>
+            <span class="stamp-tag">auth</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">Identity</span>
+            <h2 id="auth-h">Auth &amp; sessions.</h2>
+          </div>
+        </header>
+
+        <p>
+          The MCP endpoint at <code>/mcp</code> is bearer-token authenticated. Claude obtains that token through OAuth
+          against our Keycloak realm, brokered by your Google account. From your side this is one tap; from the
+          server's side, the token identifies the account that owns every deck and card that gets created or read.
+        </p>
+
+        <ul>
+          <li><strong>Identity provider.</strong> Google (via Keycloak 26 OIDC).</li>
+          <li><strong>Scopes.</strong> Profile + email. The server stores your name, email, and Google subject ID — nothing else from Google.</li>
+          <li><strong>Token lifetime.</strong> Short-lived access tokens; Claude refreshes them transparently.</li>
+          <li><strong>Multi-account.</strong> One Claude connector = one account. Reinstall to switch.</li>
+        </ul>
+      </section>
+
+      <!-- ============== 05 DEBUG ============== -->
+      <section class="docs-section" id="debug" aria-labelledby="debug-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">05</span>
+            <span class="stamp-tag">debug</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">Self-serve</span>
+            <h2 id="debug-h">Debug &amp; <em>troubleshooting</em>.</h2>
+          </div>
+        </header>
+
+        <p>
+          The most common issues fall into a small handful of shapes. Skim before emailing — odds are good your answer
+          is below.
+        </p>
+
+        <div class="docs-faq">
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">a.</div>
+            <div>
+              <h3 class="docs-faq-q">The "Add custom connector" option is missing in Claude.</h3>
+              <p class="docs-faq-a">
+                Three usual causes. <strong>One —</strong> you're on Claude <em>Free</em> and have already added one
+                custom connector (Free is capped at one). <strong>Two —</strong> you're a member of a
+                <em>Team</em> or <em>Enterprise</em> workspace; only Owners can add connectors there, so ask your
+                Owner to add Flashcards from <code>Organization settings → Connectors</code>, after which you'll
+                see it in <code>Customize → Connectors</code>. <strong>Three —</strong> the option lives under
+                <code>Customize → Connectors</code> (not <code>Settings</code>); confirm you're looking in the right
+                place via the
+                <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">official guide<span class="arrow" aria-hidden="true">↗</span></a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">b.</div>
+            <div>
+              <h3 class="docs-faq-q">OAuth window won't open / loops back to "Sign in".</h3>
+              <p class="docs-faq-a">
+                Third-party cookies blocked in your browser is the usual culprit. Allow cookies for
+                <code>flashcards.starters.app</code> and <code>accounts.google.com</code>, then retry the install.
+                On Safari, disable <em>Prevent cross-site tracking</em> for the duration of the install only.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">c.</div>
+            <div>
+              <h3 class="docs-faq-q">Claude says "no cards due for review in deck".</h3>
+              <p class="docs-faq-a">
+                That's not an error — it's FSRS telling you you're up to date. The next card won't be due until its
+                scheduled interval elapses. Ask Claude to <em>list cards</em> in the deck to see when each one is next
+                due.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">d.</div>
+            <div>
+              <h3 class="docs-faq-q">Tool calls return "Entity not found".</h3>
+              <p class="docs-faq-a">
+                The <code>deckId</code> or <code>cardId</code> you (or Claude) referenced doesn't belong to your account
+                — either it was deleted, or it lives under a different Google account. Ask Claude to call
+                <code>listDecks</code> first and pick a fresh ID.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">e.</div>
+            <div>
+              <h3 class="docs-faq-q">The connector worked yesterday — today everything 401s.</h3>
+              <p class="docs-faq-a">
+                Token revoked or your Google session lapsed. Open <code>Customize → Connectors</code>, hit
+                <strong>Disconnect</strong> on Flashcards, then <strong>Connect</strong> again. Re-auth takes about ten
+                seconds. You can revoke access on Flashcards' side at any time from your Google account permissions.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">f.</div>
+            <div>
+              <h3 class="docs-faq-q">Claude doesn't seem to be calling Flashcards at all.</h3>
+              <p class="docs-faq-a">
+                Connectors are toggled <em>per conversation</em>. Click the <code>+</code> in the lower-left of the
+                composer, choose <code>Connectors</code>, and make sure <em>Flashcards</em> is switched on for the
+                current chat. New conversations start with whatever set was last enabled.
+              </p>
+            </div>
+          </div>
+
+          <div class="docs-faq-item">
+            <div class="docs-faq-marker" aria-hidden="true">g.</div>
+            <div>
+              <h3 class="docs-faq-q">I want to inspect the raw MCP traffic.</h3>
+              <p class="docs-faq-a">
+                Run the official inspector against the server URL:
+                <code>npx @modelcontextprotocol/inspector {data.mcpServerUrl}</code>.
+                Paste your bearer token and you can watch every tool call as JSON-RPC.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============== 06 DATA & PRIVACY ============== -->
+      <section class="docs-section" id="privacy" aria-labelledby="privacy-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">06</span>
+            <span class="stamp-tag">privacy</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">What we store</span>
+            <h2 id="privacy-h">Data &amp; privacy.</h2>
+          </div>
+        </header>
+
+        <p>
+          The server stores three things: who you are (Google identity, via Keycloak), the decks and cards you've
+          created, and anonymous-or-identified usage events (sign-in, install, review). Everything lives in Postgres in
+          the EU (Frankfurt). The full policy, including subprocessors and your GDPR rights, is on the
+          <a href="/privacy.html">privacy page<span class="arrow" aria-hidden="true">→</span></a>.
+        </p>
+
+        <ul>
+          <li><strong>Card content</strong> is yours; you grant only the licence needed to host and display it.</li>
+          <li><strong>Delete on request.</strong> Email <a href="mailto:contact@byvshev.dev">contact@byvshev.dev</a> and we wipe your account inside 30 days.</li>
+          <li><strong>No ads, no third-party tracking</strong> beyond product analytics on a self-hosted EU PostHog instance.</li>
+        </ul>
+      </section>
+
+      <!-- ============== 07 SUPPORT ============== -->
+      <section class="docs-section" id="support" aria-labelledby="support-h">
+        <header class="docs-section-head">
+          <div class="docs-stamp" aria-hidden="true">
+            <span class="stamp-num">07</span>
+            <span class="stamp-tag">help</span>
+          </div>
+          <div class="docs-section-head-text">
+            <span class="section-sub">Real people · one inbox</span>
+            <h2 id="support-h">Get support.</h2>
+          </div>
+        </header>
+
+        <p>
+          Flashcards is developed and operated by
+          <a href="https://byvshev.dev" target="_blank" rel="noopener">byvshev.dev<span class="arrow" aria-hidden="true">↗</span></a>
+          — a small independent studio that ships a handful of focused, self-funded products. No ticketing system, no
+          support queue, no shared inbox: every message goes to the person who wrote the server. Reasonable response:
+          under 24 hours on weekdays.
+        </p>
+
+        <div class="docs-support-card" data-support>
+          <span class="label">Contact · byvshev.dev</span>
+          <h3>Send a <em>postcard.</em></h3>
+          <p>
+            Bug reports, feature ideas, "is this still alive?" — all welcome. Include the deck name (if relevant) and
+            a screenshot of Claude's error toast and we'll usually have the cause inside one reply.
+          </p>
+          <div class="ways">
+            <a href="mailto:contact@byvshev.dev">
+              <span class="key">Email</span>
+              contact@byvshev.dev
+            </a>
+            <a href="https://byvshev.dev" target="_blank" rel="noopener">
+              <span class="key">Studio</span>
+              byvshev.dev
+            </a>
+            <a href="/privacy.html">
+              <span class="key">Privacy</span>
+              policy
+            </a>
+            <a href="/terms.html">
+              <span class="key">Terms</span>
+              of service
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+</main>
+{/content}
+
+{#scripts}
+<script type="module" src="/docs.js?v=14"></script>
+{/scripts}
+{/include}

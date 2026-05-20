@@ -255,15 +255,22 @@
     display: inline-block;
   }
 
+  .reveal {
+    container-type: inline-size;
+  }
   h1.headline {
     font-family: "Fraunces", serif;
     font-variation-settings: "opsz" 144, "SOFT" 100;
-    font-size: clamp(50px, 8.5vw, 104px);
+    font-size: clamp(34px, 11.5cqi, 104px);
     line-height: 0.93;
     letter-spacing: -0.038em;
     font-weight: 380;
     margin-bottom: 36px;
     color: var(--ink);
+  }
+  h1.headline .line {
+    display: block;
+    white-space: nowrap;
   }
   h1.headline em {
     font-family: "Instrument Serif", serif;
@@ -1150,6 +1157,17 @@
   }
   footer .links a:hover { color: var(--terracotta); border-color: var(--terracotta); }
   footer .credit { color: var(--muted); }
+  footer .credit a.parent {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  footer .credit a.parent:hover {
+    color: var(--terracotta);
+    border-color: var(--terracotta);
+  }
 
   /* ---------------- POST-SSO SCREEN ---------------- */
   /* The landing is suppressed when the user is authenticated; only the install
@@ -1574,7 +1592,6 @@
     .hero { padding: 36px 0 64px; }
     .eyebrow { margin-bottom: 24px; }
     h1.headline {
-      font-size: clamp(44px, 12vw, 64px);
       margin-bottom: 26px;
     }
     .subhead {
@@ -1773,7 +1790,6 @@
       letter-spacing: 0.1em;
     }
 
-    h1.headline { font-size: clamp(36px, 12vw, 50px); }
     h2 { font-size: clamp(28px, 8.4vw, 44px); margin-bottom: 36px; }
 
     .step-num { font-size: 72px; }
@@ -1787,4 +1803,806 @@
     .post-sso-card { padding: 38px 22px 24px; }
     .post-sso-perf { margin-left: -22px; margin-right: -22px; }
     .post-sso-h { font-size: clamp(28px, 9vw, 38px); }
+  }
+
+  /* ====================================================================
+     DOCS — long-form companion to the landing. Same visual language
+     (paper, ink, terracotta, tape, perforations) but a quiet two-column
+     manuscript layout: sticky index card on the left, stamped sections
+     on the right. Lives alongside the landing styles so docs and home
+     share tokens with zero duplication.
+     ==================================================================== */
+
+  .docs-hero {
+    padding: 56px 0 36px;
+    position: relative;
+  }
+  .docs-hero-eye {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--terracotta);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .docs-hero-eye::before {
+    content: "";
+    width: 34px; height: 1px;
+    background: var(--terracotta);
+  }
+  .docs-hero-eye .slash {
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 4px;
+  }
+
+  .docs-hero h1 {
+    font-family: "Fraunces", serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-size: clamp(46px, 7vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-weight: 380;
+    margin-bottom: 28px;
+    color: var(--ink);
+    max-width: 16ch;
+  }
+  .docs-hero h1 em {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terracotta);
+    letter-spacing: -0.012em;
+  }
+
+  .docs-hero-lede {
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 60ch;
+    margin-bottom: 30px;
+    font-weight: 380;
+    font-variation-settings: "opsz" 30;
+  }
+  .docs-hero-lede strong {
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 2px solid var(--highlighter);
+    padding: 0 2px;
+  }
+
+  /* meta-strip beneath the hero — like a magazine masthead */
+  .docs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 32px;
+    padding: 18px 0 22px;
+    border-top: 1px dashed var(--rule);
+    border-bottom: 1px dashed var(--rule);
+    margin-bottom: 50px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+  .docs-meta dt {
+    display: inline;
+    color: var(--terracotta);
+    margin-right: 8px;
+  }
+  .docs-meta dd {
+    display: inline;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .docs-meta .item { display: inline-flex; align-items: baseline; }
+  .docs-meta .item + .item::before {
+    content: "·";
+    color: var(--rule);
+    margin-right: 32px;
+    margin-left: -16px;
+    align-self: center;
+  }
+
+  /* two-column manuscript layout */
+  .docs-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: start;
+    padding-bottom: 80px;
+  }
+  @media (min-width: 940px) {
+    .docs-layout {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 64px;
+    }
+  }
+
+  /* sticky index card — looks like a hand-typed contact card pinned with tape */
+  .docs-toc { position: relative; }
+  @media (min-width: 940px) {
+    .docs-toc { position: sticky; top: 28px; }
+  }
+  .docs-toc-card {
+    background: #FCFBF8;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 22px 22px 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+    position: relative;
+  }
+  .docs-toc-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 22px;
+    width: 60px;
+    height: 18px;
+    background: rgba(240,216,91,0.72);
+    transform: rotate(-5deg);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .docs-toc-eye {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .docs-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: tocnum;
+  }
+  .docs-toc li {
+    counter-increment: tocnum;
+    border-top: 1px dashed var(--rule);
+    padding: 9px 0 9px 28px;
+    position: relative;
+    line-height: 1.3;
+  }
+  .docs-toc li:first-child { border-top: none; padding-top: 4px; }
+  .docs-toc li::before {
+    content: counter(tocnum, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 11px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+  }
+  .docs-toc li:first-child::before { top: 6px; }
+  .docs-toc a {
+    font-family: "Fraunces", serif;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: -0.008em;
+    transition: color .2s ease;
+    display: inline-block;
+  }
+  .docs-toc a:hover { color: var(--terracotta); }
+  .docs-toc-foot {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--ink);
+    background-image: repeating-linear-gradient(to right, var(--ink) 0 4px, transparent 4px 8px);
+    background-size: 8px 1.5px;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-color: transparent;
+  }
+  .docs-toc-foot a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--terracotta);
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .docs-toc-foot a:hover { color: var(--terracotta-d); }
+  .docs-toc-foot a .arrow { font-size: 11px; opacity: .8; }
+
+  /* document body — sections stack like dossier pages */
+  .docs-body { min-width: 0; }
+  .docs-section + .docs-section {
+    margin-top: 78px;
+    padding-top: 0;
+    position: relative;
+  }
+  .docs-section + .docs-section::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--rule) 0 5px, transparent 5px 11px);
+    margin-bottom: 64px;
+  }
+
+  .docs-section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .docs-stamp {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FCFBF8;
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--terracotta);
+    line-height: 1;
+  }
+  .docs-stamp .stamp-num {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--terracotta);
+    letter-spacing: -0.02em;
+  }
+  .docs-stamp .stamp-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 7.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 1px;
+  }
+
+  .docs-section h2 {
+    font-family: "Fraunces", serif;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+    font-size: clamp(34px, 4.4vw, 50px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+    margin: 0 0 6px;
+    color: var(--ink);
+    max-width: none;
+  }
+  .docs-section h2 em {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .docs-section .section-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .docs-section .section-sub::before {
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--terracotta);
+  }
+  .docs-section-head-text { padding-top: 4px; }
+
+  /* sub-heading used between groups in a section (replaces inline-styled h3) */
+  .docs-h3 {
+    font-family: "Fraunces", serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin: 26px 0 10px;
+    line-height: 1.25;
+  }
+  .docs-h3:first-of-type { margin-top: 18px; }
+
+  .docs-section p,
+  .docs-section ul,
+  .docs-section ol {
+    font-family: "Fraunces", serif;
+    font-size: 17px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 64ch;
+    margin-bottom: 18px;
+  }
+  .docs-section ul, .docs-section ol { padding-left: 0; list-style: none; }
+  .docs-section ul li, .docs-section ol li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 8px;
+  }
+  .docs-section ul li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0.62em;
+    width: 8px;
+    height: 1.5px;
+    background: var(--terracotta);
+  }
+  .docs-section ol { counter-reset: docsol; }
+  .docs-section ol li {
+    counter-increment: docsol;
+    padding-left: 38px;
+  }
+  .docs-section ol li::before {
+    content: counter(docsol, decimal-leading-zero) ".";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--terracotta);
+    padding-top: 5px;
+  }
+  .docs-section strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .docs-section em {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .docs-section a {
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1.5px solid currentColor;
+    transition: color .2s ease;
+    white-space: nowrap;
+  }
+  .docs-section a:hover { color: var(--terracotta-d); }
+  .docs-section a .arrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    margin-left: 1px;
+  }
+
+  /* inline code */
+  .docs-section code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0;
+    background: #FCFBF8;
+    color: var(--ink);
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  /* "URL chip" same family as the post-sso install-link-row */
+  .docs-url-row {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 640px;
+    background: #FCFBF8;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    overflow: hidden;
+    margin: 22px 0 28px;
+  }
+  .docs-url-row .label {
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--terracotta);
+    font-size: 10px;
+    padding: 14px;
+    border-right: 1px dashed var(--rule);
+    align-self: center;
+    background: rgba(192,78,44,0.05);
+  }
+  .docs-url-row .url {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    padding: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .docs-url-row .copy {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-left: 1px dashed var(--rule);
+    color: var(--ink-soft);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 0 18px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .docs-url-row .copy:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .docs-url-row .copy.copied {
+    background: var(--terracotta);
+    color: var(--paper);
+  }
+
+  /* a stamped "callout" block — used for compatibility / heads-up notes */
+  .docs-callout {
+    position: relative;
+    background: rgba(192,78,44,0.05);
+    border: 1px dashed var(--terracotta);
+    border-radius: 3px;
+    padding: 18px 22px 18px 64px;
+    margin: 26px 0;
+    max-width: 64ch;
+    font-family: "Fraunces", serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .docs-callout::before {
+    content: "!";
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--terracotta);
+    background: var(--paper);
+    color: var(--terracotta);
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .docs-callout strong {
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+    font-family: "Fraunces", serif;
+  }
+  .docs-callout.note { border-color: var(--rule); background: #FCFBF8; }
+  .docs-callout.note::before { color: var(--ink-soft); border-color: var(--ink-soft); }
+
+  /* numbered install steps — feels like a checklist on graph paper.
+     Selectors are prefixed with .docs-section ol.docs-steps so they outrank
+     the generic .docs-section ol li rules (counter, padding-left, ::before). */
+  .docs-section ol.docs-steps {
+    counter-reset: stepnum;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    max-width: 64ch;
+  }
+  .docs-section ol.docs-steps li {
+    counter-increment: stepnum;
+    position: relative;
+    padding: 22px 0 22px 76px;
+    margin-bottom: 0;
+    border-top: 1px dashed var(--rule);
+    line-height: 1.55;
+    font-family: "Fraunces", serif;
+    font-size: 16.5px;
+    color: var(--ink-soft);
+  }
+  .docs-section ol.docs-steps li:last-child { border-bottom: 1px dashed var(--rule); }
+  .docs-section ol.docs-steps li::before {
+    content: counter(stepnum, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--terracotta);
+    padding-top: 0;
+  }
+  .docs-section ol.docs-steps li strong {
+    font-weight: 500;
+    color: var(--ink);
+    display: inline;
+  }
+  .docs-section ol.docs-steps li .step-meta {
+    display: block;
+    margin-top: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+  }
+  .docs-section ol.docs-steps li code { font-size: 12px; }
+
+  /* tool cards — a row of index cards with their stamps */
+  .docs-tools {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+    margin: 8px 0 24px;
+  }
+  @media (min-width: 660px) {
+    .docs-tools { grid-template-columns: 1fr 1fr; }
+  }
+  .docs-tool-card {
+    background: #FCFBF8;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 22px 22px 20px;
+    box-shadow: 4px 4px 0 var(--ink);
+    position: relative;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .docs-tool-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--terracotta);
+  }
+  .docs-tool-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .docs-tool-card .name {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    font-weight: 500;
+  }
+  .docs-tool-card .verb {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    padding: 3px 7px;
+    border: 1px solid var(--terracotta);
+    border-radius: 2px;
+    background: rgba(192,78,44,0.05);
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .docs-tool-card .verb.read { color: var(--muted); border-color: var(--rule); background: transparent; }
+  .docs-tool-card .verb.write { color: var(--terracotta); border-color: var(--terracotta); }
+  .docs-tool-card p {
+    margin: 0;
+    font-family: "Fraunces", serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: none;
+  }
+  .docs-tool-card .args {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+  .docs-tool-card .args .a-name { color: var(--ink); }
+  .docs-tool-card .args .a-type { color: var(--terracotta); }
+  .docs-tool-card .args .a-sep { color: var(--rule); margin: 0 6px; }
+
+  /* faq-style troubleshooting items */
+  .docs-faq { max-width: 64ch; margin: 0; }
+  .docs-faq-item {
+    border-top: 1px solid var(--rule);
+    padding: 26px 0;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 18px;
+  }
+  .docs-faq-item:last-child { border-bottom: 1px solid var(--rule); }
+  .docs-faq-marker {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 30px;
+    color: var(--terracotta);
+    line-height: 0.85;
+    padding-top: 4px;
+  }
+  .docs-faq-q {
+    font-family: "Fraunces", serif;
+    font-size: 20px;
+    font-weight: 460;
+    line-height: 1.32;
+    margin-bottom: 8px;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    max-width: none;
+  }
+  .docs-faq-a {
+    font-family: "Fraunces", serif;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: none;
+  }
+  .docs-faq-a code { font-size: 12px; }
+
+  /* "send a postcard" support card — final flourish */
+  .docs-support-card {
+    margin: 30px 0 10px;
+    background: #FCFBF8;
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    padding: 30px 32px;
+    max-width: 64ch;
+    box-shadow: 6px 6px 0 var(--ink);
+    position: relative;
+    display: grid;
+    gap: 14px;
+  }
+  .docs-support-card::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: 28px;
+    width: 64px;
+    height: 22px;
+    background: var(--terracotta);
+    color: var(--paper);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    line-height: 22px;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: rotate(3deg);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .docs-support-card::after {
+    content: "POST";
+    position: absolute;
+    top: -14px;
+    right: 28px;
+    width: 64px;
+    height: 22px;
+    color: var(--paper);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    line-height: 22px;
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: rotate(3deg);
+    pointer-events: none;
+  }
+  .docs-support-card .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--terracotta);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .docs-support-card .label::before {
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--terracotta);
+  }
+  .docs-support-card h3 {
+    font-family: "Fraunces", serif;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    font-weight: 400;
+    margin: 0;
+    color: var(--ink);
+  }
+  .docs-support-card h3 em {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .docs-support-card p {
+    font-family: "Fraunces", serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 52ch;
+  }
+  .docs-support-card .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-top: 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .docs-support-card .ways a {
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .2s ease, color .2s ease;
+    white-space: nowrap;
+  }
+  .docs-support-card .ways a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .docs-support-card .ways .key {
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 9.5px;
+  }
+
+  /* docs mobile */
+  @media (max-width: 720px) {
+    .docs-hero { padding: 32px 0 22px; }
+    .docs-meta { gap: 12px 22px; padding: 14px 0 16px; margin-bottom: 36px; }
+    .docs-meta .item + .item::before { margin-right: 22px; margin-left: -12px; }
+    .docs-layout { gap: 36px; padding-bottom: 64px; }
+    .docs-section + .docs-section { margin-top: 56px; }
+    .docs-section + .docs-section::before { margin-bottom: 44px; }
+    .docs-section-head { gap: 16px; }
+    .docs-stamp { width: 54px; height: 54px; }
+    .docs-stamp .stamp-num { font-size: 24px; }
+    .docs-stamp .stamp-tag { font-size: 7px; }
+    .docs-section p, .docs-section ul, .docs-section ol { font-size: 16px; }
+    .docs-url-row { flex-wrap: wrap; }
+    .docs-url-row .label { width: 100%; border-right: none; border-bottom: 1px dashed var(--rule); padding: 9px 12px; }
+    .docs-url-row .url { padding: 11px 12px; font-size: 12.5px; }
+    .docs-url-row .copy { padding: 0 16px; }
+    .docs-section ol.docs-steps li { padding: 18px 0 18px 64px; font-size: 15.5px; }
+    .docs-section ol.docs-steps li::before { width: 40px; height: 40px; top: 16px; }
+    .docs-tool-card { padding: 18px 18px 16px; }
+    .docs-support-card { padding: 24px 22px; }
+    .docs-support-card h3 { font-size: 24px; }
   }
