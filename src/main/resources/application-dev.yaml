@@ -3,24 +3,21 @@ quarkus:
     log:
       sql: true
       format-sql: false
-  datasource:
-    jdbc:
-      url: jdbc:postgresql://localhost:5432/flashcards
-    username: flashcards
-    password: flashcards
   http:
     cors:
       enabled: true
       origins: http://localhost:6274
+  keycloak:
+    devservices:
+      realm-path: flashcards-realm.json
+      realm-name: flashcards
   oidc:
-    auth-server-url: http://localhost:8001/realms/flashcards
     client-id: flashcards
     credentials:
       secret: flashcards
     mcp:
       token:
         audience: flashcards
-      auth-server-url: ${quarkus.oidc.auth-server-url}
       client-id: ${quarkus.oidc.client-id}
       credentials:
         secret: ${quarkus.oidc.credentials.secret}
