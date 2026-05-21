@@ -12,6 +12,7 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import sh.byv.flashcards.asset.AssetVersionService;
 
 import java.net.URI;
 
@@ -22,6 +23,7 @@ import java.net.URI;
 public class MainPage {
 
     private final SecurityIdentity securityIdentity;
+    private final AssetVersionService assetVersionService;
 
     @CheckedTemplate
     public static class Templates {
@@ -39,6 +41,8 @@ public class MainPage {
         final var data = new MainData();
         data.authenticated = false;
         data.userEmail = null;
+        data.stylesVersion = assetVersionService.versionOf("/styles.css");
+        data.mainJsVersion = assetVersionService.versionOf("/main.js");
         return Response.ok(Templates.mainPage(data)).build();
     }
 }

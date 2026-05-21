@@ -10,6 +10,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import sh.byv.flashcards.asset.AssetVersionService;
 import sh.byv.flashcards.page.PageConfig;
 import sh.byv.flashcards.security.SecurityService;
 
@@ -21,6 +22,7 @@ public class PostSso {
 
     private final SecurityService securityService;
     private final PageConfig pageConfig;
+    private final AssetVersionService assetVersionService;
 
     @CheckedTemplate
     public static class Templates {
@@ -39,6 +41,8 @@ public class PostSso {
         data.userEmail = email;
         data.connectorInstallUrl = pageConfig.connectorInstallUrl();
         data.mcpServerUrl = pageConfig.mcpServerUrl();
+        data.stylesVersion = assetVersionService.versionOf("/styles.css");
+        data.postSsoJsVersion = assetVersionService.versionOf("/post-sso.js");
         return Templates.postSso(data);
     }
 }

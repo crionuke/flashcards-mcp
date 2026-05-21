@@ -6,4 +6,5 @@ public class PostSsoData extends PageData {
 
     public String connectorInstallUrl;
     public String mcpServerUrl;
+    public String postSsoJsVersion;
 }
