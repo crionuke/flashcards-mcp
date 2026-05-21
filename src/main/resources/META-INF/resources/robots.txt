@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /post-sso
+Disallow: /api/
+
+Sitemap: https://flashcards.starters.app/sitemap.xml
