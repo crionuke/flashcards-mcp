@@ -1,4 +1,14 @@
 quarkus:
+  datasource:
+    devservices:
+      enabled: false
+    jdbc:
+      url: jdbc:postgresql://localhost:5432/flashcards
+    username: flashcards
+    password: flashcards
+  keycloak:
+    devservices:
+      enabled: false
   hibernate-orm:
     log:
       sql: true
@@ -7,15 +17,13 @@ quarkus:
     cors:
       enabled: true
       origins: http://localhost:6274
-  keycloak:
-    devservices:
-      realm-path: flashcards-realm.json
-      realm-name: flashcards
   oidc:
+    auth-server-url: http://localhost:8001/realms/flashcards
     client-id: flashcards
     credentials:
       secret: flashcards
     mcp:
+      auth-server-url: http://localhost:8001/realms/flashcards
       token:
         audience: flashcards
       client-id: ${quarkus.oidc.client-id}

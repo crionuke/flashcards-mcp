@@ -34,7 +34,7 @@ services:
     ports:
       - "8001:8080"
     volumes:
-      - ./flashcards-realm.json:/opt/keycloak/data/import/flashcards-realm.json:r
+      - ./src/main/resources/flashcards-realm.json:/opt/keycloak/data/import/flashcards-realm.json:r
 
   flashcards_postgres:
     image: postgres:18.1
