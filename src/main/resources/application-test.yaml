@@ -9,9 +9,6 @@ quarkus:
         audience: flashcards
       tenant-enabled: false
 flashcards:
-  page:
-    connector-install-url: https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Flashcards&connectorUrl=http%3A%2F%2Flocalhost%3A8080%2Fmcp
-    mcp-server-url: http://localhost:8080/mcp
   posthog:
     enabled: false
   seed:
