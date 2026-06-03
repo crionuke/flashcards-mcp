@@ -52,7 +52,6 @@ quarkus:
     mcp:
       tenant-paths:
         - /mcp/*
-        - /.well-known/*
       application-type: service
       resource-metadata:
         enabled: true
