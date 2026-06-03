@@ -5,10 +5,10 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 
 ## Stack
 
-- Quarkus 3 on Java 25 (Hibernate ORM with Panache, REST + Qute, OIDC)
+- Quarkus 3 on Java 25 (Hibernate ORM with Panache, OIDC)
 - `quarkus-mcp-server-http` for the MCP transport
 - PostgreSQL 18 with Flyway migrations
-- Keycloak 26 for authentication (OIDC web-app flow for the landing/post-SSO pages, bearer tokens for `/mcp/*`)
+- Keycloak 26 for authentication (bearer tokens for `/mcp/*`)
 - PostHog for analytics
 
 ## Useful scripts for local development
@@ -20,8 +20,6 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 
 ## Endpoints
 
-- `GET /` — landing page
-- `GET /post-sso` — post-login page (web-app OIDC tenant)
 - `POST /mcp/*` — MCP server, bearer-token authenticated (service OIDC tenant)
 - `GET /q/health` — health checks
 
