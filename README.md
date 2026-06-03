@@ -16,7 +16,7 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 - Start required dependencies (Postgres for the app, Postgres + Keycloak for auth): `docker compose up -d`
 - Run the app in dev mode: `./mvnw quarkus:dev`
 - Run MCP Inspector against the local server: `npx @modelcontextprotocol/inspector`
-- Export the current Keycloak realm to `flashcards-realm.json`: `./export_realm.sh`
+- Export the current Keycloak realm to `src/main/resources/keycloak/flashcards.json`: `./export_realm.sh`
 
 ## Endpoints
 

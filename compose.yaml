@@ -13,14 +13,21 @@ services:
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: keycloak
       PAGER: "cat"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   keycloak:
-    image: keycloak/keycloak:26.2
+    build:
+      context: ./src/main/resources/keycloak
     container_name: keycloak
     restart: unless-stopped
-    entrypoint: /opt/keycloak/bin/kc.sh start-dev --import-realm
+    entrypoint: /opt/keycloak/bin/kc.sh start-dev --import-realm --health-enabled=true
     depends_on:
-      - keycloak_postgres
+      keycloak_postgres:
+        condition: service_healthy
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak_postgres:5432/keycloak
@@ -33,8 +40,15 @@ services:
       - network
     ports:
       - "8001:8080"
-    volumes:
-      - ./src/main/resources/flashcards-realm.json:/opt/keycloak/data/import/flashcards-realm.json:r
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          { printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&0; grep 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/9000
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
 
   flashcards_postgres:
     image: postgres:18.1
@@ -50,6 +64,11 @@ services:
       POSTGRES_USER: flashcards
       POSTGRES_PASSWORD: flashcards
       PAGER: "cat"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flashcards -d flashcards"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
 networks:
   network:
