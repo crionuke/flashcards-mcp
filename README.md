@@ -21,8 +21,8 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 
 Dev Services are disabled; tests run against the `docker compose` dependencies instead of spawning Testcontainers, so
 the suite works under Docker-in-Docker. Start the dependencies (`docker compose up -d --wait`) and run `./mvnw test`.
-Tests reach Postgres and Keycloak at `${ENVIRONMENT_DEPS_HOST}` (default `localhost`); when the daemon is remote or the
-deps run as sibling containers, set `ENVIRONMENT_DEPS_HOST` to that host (e.g. `ENVIRONMENT_DEPS_HOST=docker`).
+Tests reach Postgres and Keycloak at `${TEST_HOST}` (default `localhost`); when the daemon is remote or the
+deps run as sibling containers, set `TEST_HOST` to that host (e.g. `TEST_HOST=docker`).
 
 ## Endpoints
 

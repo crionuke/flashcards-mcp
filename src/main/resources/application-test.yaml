@@ -1,7 +1,7 @@
 quarkus:
   datasource:
     jdbc:
-      url: jdbc:postgresql://${flashcards.deps.host}:5432/flashcards_mcp
+      url: jdbc:postgresql://${flashcards.test.host}:5432/flashcards_mcp
     username: flashcards_mcp
     password: flashcards_mcp
   hibernate-orm:
@@ -9,7 +9,7 @@ quarkus:
       sql: true
       format-sql: false
   oidc:
-    auth-server-url: http://${flashcards.deps.host}:8000/realms/flashcards-mcp
+    auth-server-url: http://${flashcards.test.host}:8000/realms/flashcards-mcp
     client-id: flashcards-mcp
     credentials:
       secret: flashcards-mcp
@@ -17,7 +17,7 @@ quarkus:
       audience: flashcards-mcp
     tenant-enabled: false
 flashcards:
-  deps:
-    host: ${ENVIRONMENT_DEPS_HOST:localhost}
+  test:
+    host: ${TEST_HOST:localhost}
   seed:
     emails: user@example.com
