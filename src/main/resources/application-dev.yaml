@@ -3,9 +3,9 @@ quarkus:
     devservices:
       enabled: false
     jdbc:
-      url: jdbc:postgresql://localhost:5432/flashcards
-    username: flashcards
-    password: flashcards
+      url: jdbc:postgresql://localhost:5432/flashcards-mcp
+    username: flashcards-mcp
+    password: flashcards-mcp
   keycloak:
     devservices:
       enabled: false
@@ -18,14 +18,14 @@ quarkus:
       enabled: true
       origins: http://localhost:6274
   oidc:
-    auth-server-url: http://localhost:8001/realms/flashcards
-    client-id: flashcards
+    auth-server-url: http://localhost:8001/realms/flashcards-mcp
+    client-id: flashcards-mcp
     credentials:
-      secret: flashcards
+      secret: flashcards-mcp
     mcp:
-      auth-server-url: http://localhost:8001/realms/flashcards
+      auth-server-url: http://localhost:8001/realms/flashcards-mcp
       token:
-        audience: flashcards
+        audience: flashcards-mcp
       client-id: ${quarkus.oidc.client-id}
       credentials:
         secret: ${quarkus.oidc.credentials.secret}

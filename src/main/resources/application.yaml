@@ -1,24 +1,24 @@
 quarkus:
   application:
-    name: flashcards
+    name: flashcards-mcp
   package:
     jar:
       type: fast-jar
   container-image:
     registry: ghcr.io
     group: crionuke
-    name: flashcards
+    name: flashcards-mcp
     tag: latest
     additional-tags: ${quarkus.application.version}
     build: true
   log:
     file:
       enable: false
-      path: flashcards.log
+      path: flashcards-mcp.log
     console:
       format: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%X{mdcId}] [%X{user}] [%c{2.}] (%t) %s%e%n"
     category:
-      "sh.byv.flashcards":
+      "sh.byv.flashcards.mcp":
         level: INFO
   datasource:
     db-kind: postgresql
