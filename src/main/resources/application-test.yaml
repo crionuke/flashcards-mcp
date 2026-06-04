@@ -13,10 +13,9 @@ quarkus:
     client-id: flashcards-mcp
     credentials:
       secret: flashcards-mcp
-    mcp:
-      token:
-        audience: flashcards-mcp
-      tenant-enabled: false
+    token:
+      audience: flashcards-mcp
+    tenant-enabled: false
 flashcards:
   deps:
     host: ${ENVIRONMENT_DEPS_HOST:localhost}
