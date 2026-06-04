@@ -1,4 +1,4 @@
-# Flashcards (starters.app)
+# Flashcards MCP
 
 Spaced-repetition flashcards exposed over [MCP](https://modelcontextprotocol.io) so you can create decks, review cards,
 and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and the FSRS scheduling algorithm.
