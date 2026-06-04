@@ -11,18 +11,11 @@ quarkus:
     client-id: ${AUTH_CLIENT_ID}
     credentials:
       secret: ${AUTH_CLIENT_SECRET}
-    mcp:
-      roles:
-        role-claim-path: ${quarkus.oidc.roles.role-claim-path}
-      token:
-        audience: ${AUTH_TOKEN_AUDIENCE}
-      auth-server-url: ${quarkus.oidc.auth-server-url}
-      client-id: ${quarkus.oidc.client-id}
-      credentials:
-        secret: ${quarkus.oidc.credentials.secret}
-      resource-metadata:
-        scopes: ${AUTH_RESOURCE_SCOPES}
-        force-https-scheme: true
+    token:
+      audience: ${AUTH_TOKEN_AUDIENCE}
+    resource-metadata:
+      scopes: ${AUTH_RESOURCE_SCOPES}
+      force-https-scheme: true
 
 flashcards:
   seed:
