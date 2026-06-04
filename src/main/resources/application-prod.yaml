@@ -25,10 +25,5 @@ quarkus:
         force-https-scheme: true
 
 flashcards:
-  posthog:
-    enabled: ${POSTHOG_ENABLED}
-    server:
-      api-key: ${POSTHOG_API_KEY}
-      host: ${POSTHOG_HOST}
   seed:
     emails: ${SEED_EMAILS}
