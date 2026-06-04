@@ -17,6 +17,13 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 - Run MCP Inspector against the local server: `npx @modelcontextprotocol/inspector`
 - Export the current Keycloak realm to `src/main/resources/keycloak/flashcards-mcp.json`: `./export_realm.sh`
 
+## Testing
+
+Dev Services are disabled; tests run against the `docker compose` dependencies instead of spawning Testcontainers, so
+the suite works under Docker-in-Docker. Start the dependencies (`docker compose up -d --wait`) and run `./mvnw test`.
+Tests reach Postgres and Keycloak at `${ENVIRONMENT_DEPS_HOST}` (default `localhost`); when the daemon is remote or the
+deps run as sibling containers, set `ENVIRONMENT_DEPS_HOST` to that host (e.g. `ENVIRONMENT_DEPS_HOST=docker`).
+
 ## Endpoints
 
 - `POST /mcp/*` — MCP server, bearer-token authenticated (service OIDC tenant)

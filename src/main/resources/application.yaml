@@ -1,6 +1,8 @@
 quarkus:
   application:
     name: flashcards-mcp
+  devservices:
+    enabled: false
   package:
     jar:
       type: fast-jar
