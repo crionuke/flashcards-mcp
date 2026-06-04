@@ -9,7 +9,7 @@ quarkus:
       sql: true
       format-sql: false
   oidc:
-    auth-server-url: http://${flashcards.deps.host}:8001/realms/flashcards-mcp
+    auth-server-url: http://${flashcards.deps.host}:8000/realms/flashcards-mcp
     client-id: flashcards-mcp
     credentials:
       secret: flashcards-mcp
