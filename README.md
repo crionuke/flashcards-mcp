@@ -16,7 +16,7 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 - Start required dependencies (Postgres for the app, Postgres + Keycloak for auth): `docker compose up -d`
 - Run the app in dev mode: `./mvnw quarkus:dev`
 - Run MCP Inspector against the local server: `npx @modelcontextprotocol/inspector`
-- Export the current Keycloak realm to `src/main/resources/keycloak/flashcards.json`: `./export_realm.sh`
+- Export the current Keycloak realm to `src/main/resources/keycloak/flashcards-mcp.json`: `./export_realm.sh`
 
 ## Endpoints
 
@@ -33,5 +33,5 @@ retention, learning/relearning steps, initial stability and difficulty). Environ
 
 - Package: `./mvnw package` (produces a fast-jar in `target/quarkus-app/`)
 - Container image: built automatically by the `quarkus-container-image-docker` extension and tagged
-  `ghcr.io/crionuke/flashcards`
+  `ghcr.io/crionuke/flashcards-mcp`
 - Native image: `./mvnw package -Dnative`

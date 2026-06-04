@@ -1,4 +1,4 @@
-name: flashcards
+name: flashcards-mcp
 
 services:
   keycloak_postgres:
@@ -50,9 +50,9 @@ services:
       retries: 30
       start_period: 20s
 
-  flashcards_postgres:
+  flashcards-mcp_postgres:
     image: postgres:18.1
-    container_name: flashcards_postgres
+    container_name: flashcards-mcp_postgres
     restart: unless-stopped
     mem_limit: 128m
     networks:
@@ -60,12 +60,12 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: flashcards
-      POSTGRES_USER: flashcards
-      POSTGRES_PASSWORD: flashcards
+      POSTGRES_DB: flashcards-mcp
+      POSTGRES_USER: flashcards-mcp
+      POSTGRES_PASSWORD: flashcards-mcp
       PAGER: "cat"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U flashcards -d flashcards"]
+      test: ["CMD-SHELL", "pg_isready -U flashcards-mcp -d flashcards-mcp"]
       interval: 5s
       timeout: 3s
       retries: 20
