@@ -1,4 +1,4 @@
-# flashcards-mcp
+# Flashcards MCP
 
 ## Code conventions
 
