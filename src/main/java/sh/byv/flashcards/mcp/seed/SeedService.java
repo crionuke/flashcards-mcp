@@ -65,6 +65,10 @@ public class SeedService {
     }
 
     public void populate(final String userId) {
+        if (!deckService.findAllByUserId(userId).isEmpty()) {
+            log.info("Skipping seed, user already has decks: {}", userId);
+            return;
+        }
         SAMPLE_DECKS.forEach(sample -> {
             final var deck = deckService.create(userId, sample.name());
             final var cards = sample.cards().stream()

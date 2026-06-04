@@ -9,7 +9,6 @@ and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and 
 - `quarkus-mcp-server-http` for the MCP transport
 - PostgreSQL 18 with Flyway migrations
 - Keycloak 26 for authentication (bearer tokens for `/mcp/*`)
-- PostHog for analytics
 
 ## Useful scripts for local development
 

@@ -32,7 +32,5 @@ quarkus:
       resource-metadata:
         force-https-scheme: false
 flashcards:
-  posthog:
-    enabled: false
   seed:
     emails: user@example.com

@@ -1,7 +1,5 @@
 package sh.byv.flashcards.mcp.deck;
 
-import sh.byv.flashcards.mcp.achievement.AchievementService;
-import sh.byv.flashcards.mcp.achievement.AchievementType;
 import sh.byv.flashcards.mcp.exception.NotFoundException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -19,14 +17,12 @@ import java.util.Map;
 @AllArgsConstructor
 public class DeckService {
 
-    private final AchievementService achievementService;
     private final DeckRepository deckRepository;
 
     public DeckEntity create(final String userId, final String name) {
         final var deck = new DeckEntity(userId, name);
         deckRepository.persist(deck);
         log.info("Created deck: {}", deck.getId());
-        achievementService.unlock(userId, AchievementType.FIRST_DECK_CREATED);
         return deck;
     }
 
