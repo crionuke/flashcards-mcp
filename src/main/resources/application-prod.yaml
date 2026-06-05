@@ -16,7 +16,3 @@ quarkus:
     resource-metadata:
       scopes: ${AUTH_RESOURCE_SCOPES}
       force-https-scheme: true
-
-flashcards:
-  seed:
-    emails: ${SEED_EMAILS}
