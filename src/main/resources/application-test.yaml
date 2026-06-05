@@ -19,5 +19,3 @@ quarkus:
 flashcards:
   test:
     host: ${TEST_HOST:localhost}
-  seed:
-    emails: user@example.com

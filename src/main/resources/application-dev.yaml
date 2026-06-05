@@ -21,6 +21,3 @@ quarkus:
       audience: flashcards-mcp
     resource-metadata:
       force-https-scheme: false
-flashcards:
-  seed:
-    emails: user@example.com
