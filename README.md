@@ -1,43 +1,63 @@
 # Flashcards MCP
 
-Spaced-repetition flashcards exposed over [MCP](https://modelcontextprotocol.io) so you can create decks, review cards,
-and let an LLM drive your practice session. Built with Quarkus, PostgreSQL, and the FSRS scheduling algorithm.
+[![Build](https://github.com/crionuke/flashcards-mcp/actions/workflows/build.yml/badge.svg)](https://github.com/crionuke/flashcards-mcp/actions/workflows/build.yml)
+
+Spaced-repetition flashcards as an [MCP](https://modelcontextprotocol.io) server, so an LLM can run your practice.
+
+The LLM creates decks and cards, asks you the next due card, grades your answer and sends the rating back. The server
+keeps the schedule with an FSRS-style algorithm. Each user sees only their own data: the server takes the user ID from
+the OIDC bearer token and puts it in every query.
+
+## MCP tools
+
+| Tool | What it does |
+| --- | --- |
+| `createDeck` / `listDecks` / `deleteDeck` | Manage decks. `listDecks` gives the card and due counts of each deck. |
+| `createCards` | Add 1–100 cards (front and back) to a deck in one transaction. |
+| `listCards` / `deleteCards` | Show the cards of a deck with state and due date, or delete 1–100 cards by ID. |
+| `getNextCard` | Give the due card of a deck with the earliest due date. |
+| `reviewCard` | Apply a rating (`AGAIN`, `GOOD`, `EASY`), reschedule the card and return the next due card. |
+
+## How it works
+
+```text
+LLM client (MCP Inspector, Claude, ...)
+   │  MCP over HTTP, Authorization: Bearer <JWT>
+   ▼
+Quarkus  /mcp/*  ── validates the token ──►  Keycloak (realm flashcards-mcp)
+   │  *Tools  →  *Service (@Transactional)  →  Panache repository
+   ▼
+PostgreSQL  (Flyway: flashcards_deck, flashcards_card)
+```
+
+- **Auth:** `/mcp/*` accepts only authenticated requests. Quarkus OIDC runs in service (bearer-only) mode and
+  publishes OAuth protected resource metadata, so an MCP client can find the authorization server.
+- **Scheduling:** cards move through `NEW → LEARNING → REVIEW ⇄ RELEARNING`. Stability and difficulty set the next
+  interval for a 0.9 target retention (1 to 365 days). Learning steps, retention and initial values are config
+  (`flashcards.fsrs.*` in `application.yaml`).
+- **Code:** one package per tool (`mcp/<area>/<tool>/`) with its response records. Hibernate Validator checks tool
+  arguments, domain exceptions become MCP tool errors, and an interceptor puts a request ID and the user in the MDC.
 
 ## Stack
 
-- Quarkus 3 on Java 25 (Hibernate ORM with Panache, OIDC)
-- `quarkus-mcp-server-http` for the MCP transport
-- PostgreSQL 18 with Flyway migrations
-- Keycloak 26 for authentication (bearer tokens for `/mcp/*`)
+Java 25 · Quarkus 3 · `quarkus-mcp-server-http` · Hibernate ORM with Panache · PostgreSQL 18 · Flyway ·
+Keycloak 26 (OIDC) · JUnit with `@QuarkusTest` · Docker Compose · GitHub Actions (build, test, push to GHCR).
 
-## Useful scripts for local development
+## Run locally
 
-- Start required dependencies (Postgres for the app, Postgres + Keycloak for auth): `docker compose up -d`
-- Run the app in dev mode: `./mvnw quarkus:dev`
-- Run MCP Inspector against the local server: `npx @modelcontextprotocol/inspector`
-- Export the current Keycloak realm to `src/main/resources/keycloak/flashcards-mcp.json`: `./export_realm.sh`
+```bash
+docker compose up -d --wait               # PostgreSQL on :5432, Keycloak with the imported realm on :8000
+./mvnw quarkus:dev                        # the app in dev mode
+npx @modelcontextprotocol/inspector       # MCP Inspector; the realm has a client for it on localhost:6274
+```
 
-## Testing
+Health checks are at `/q/health`. `./export_realm.sh` writes the current Keycloak realm back to
+`src/main/resources/keycloak/flashcards-mcp.json`. Production settings come from environment variables
+(`DB_*`, `AUTH_*`), see `application-prod.yaml`.
 
-Dev Services are disabled; tests run against the `docker compose` dependencies instead of spawning Testcontainers, so
-the suite works under Docker-in-Docker. Start the dependencies (`docker compose up -d --wait`) and run `./mvnw test`.
-Tests reach Postgres and Keycloak at `${TEST_HOST}` (default `localhost`); when the daemon is remote or the
-deps run as sibling containers, set `TEST_HOST` to that host (e.g. `TEST_HOST=docker`).
+## Test
 
-## Endpoints
-
-- `POST /mcp/*` — MCP server, bearer-token authenticated (service OIDC tenant)
-- `GET /q/health` — health checks
-
-## Configuration
-
-App-specific settings live under the `flashcards:` namespace in `src/main/resources/application.yaml` (e.g. FSRS
-retention, learning/relearning steps, initial stability and difficulty). Environment-specific overrides go in
-`application-dev.yaml`, `application-test.yaml`, and `application-prod.yaml`.
-
-## Build
-
-- Package: `./mvnw package` (produces a fast-jar in `target/quarkus-app/`)
-- Container image: built automatically by the `quarkus-container-image-docker` extension and tagged
-  `ghcr.io/crionuke/flashcards-mcp`
-- Native image: `./mvnw package -Dnative`
+Run `docker compose up -d --wait && ./mvnw test`. The tests run against the real PostgreSQL of `docker compose`, with
+no mocks and no Testcontainers. They cover the scheduler, the services (including access to the data of another user)
+and each tool. If Docker runs on another host, set `TEST_HOST` (default `localhost`). CI runs the same steps with
+`./mvnw package`, which also builds the container image.
