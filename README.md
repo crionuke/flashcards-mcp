@@ -62,3 +62,9 @@ Run `docker compose up -d --wait && ./mvnw test`. The tests run against the real
 no mocks and no Testcontainers. They cover the scheduler, the services (including access to the data of another user)
 and each tool. If Docker runs on another host, set `TEST_HOST` (default `localhost`). CI runs the same steps with
 `./mvnw package`, which also builds the container image.
+
+## License
+
+[MIT](LICENSE). The Keycloak realm export in `src/main/resources/keycloak/` holds fixed keys, a fixed client secret
+and a test user. It and the credentials in `compose.yaml` and `src/main/resources/application-{dev,test}.yaml` are
+for local development only: a real deployment creates its own realm, keys and secrets.
