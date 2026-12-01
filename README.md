@@ -65,5 +65,6 @@ and each tool. If Docker runs on another host, set `TEST_HOST` (default `localho
 
 ## License
 
-[MIT](LICENSE). The Keycloak realm in `src/main/resources/keycloak/` and the credentials in `compose.yaml` and
-`application-dev.yaml` are for local development only.
+[MIT](LICENSE). The Keycloak realm export in `src/main/resources/keycloak/` holds fixed keys, a fixed client secret
+and a test user. It and the credentials in `compose.yaml` and `src/main/resources/application-{dev,test}.yaml` are
+for local development only: a real deployment creates its own realm, keys and secrets.
