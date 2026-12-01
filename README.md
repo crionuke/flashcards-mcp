@@ -25,16 +25,16 @@ LLM client (MCP Inspector, Claude, ...)
    │  MCP over HTTP, Authorization: Bearer <JWT>
    ▼
 Quarkus  /mcp/*  ── validates the token ──►  Keycloak (realm flashcards-mcp)
-   │  *Tools  →  *Service (@Transactional)  →  Panache repository
+   │  *Tools  →  *Tool  →  *Service (@Transactional)  →  Panache repository
    ▼
 PostgreSQL  (Flyway: flashcards_deck, flashcards_card)
 ```
 
 - **Auth:** `/mcp/*` accepts only authenticated requests. Quarkus OIDC runs in service (bearer-only) mode and
   publishes OAuth protected resource metadata, so an MCP client can find the authorization server.
-- **Scheduling:** cards move through `NEW → LEARNING → REVIEW ⇄ RELEARNING`. Stability and difficulty set the next
-  interval for a 0.9 target retention (1 to 365 days). Learning steps, retention and initial values are config
-  (`flashcards.fsrs.*` in `application.yaml`).
+- **Scheduling:** cards move through `NEW → LEARNING → REVIEW ⇄ RELEARNING`. Stability sets the next interval for a
+  0.9 target retention (1 to 365 days, ×1.3 for `EASY`); difficulty changes how stability grows. Learning steps,
+  retention and initial values are config (`flashcards.fsrs.*` in `application.yaml`).
 - **Code:** one package per tool (`mcp/<area>/<tool>/`) with its response records. Hibernate Validator checks tool
   arguments, domain exceptions become MCP tool errors, and an interceptor puts a request ID and the user in the MDC.
 
@@ -53,7 +53,8 @@ npx @modelcontextprotocol/inspector       # MCP Inspector; the realm has a clien
 
 Health checks are at `/q/health`. `./export_realm.sh` writes the current Keycloak realm back to
 `src/main/resources/keycloak/flashcards-mcp.json`. Production settings come from environment variables
-(`DB_*`, `AUTH_*`), see `application-prod.yaml`.
+(`DB_*`, `AUTH_*`), see `application-prod.yaml`. `./mvnw package` builds the fast-jar in `target/quarkus-app/`
+and the image `ghcr.io/crionuke/flashcards-mcp`; `-Dnative` builds a native executable.
 
 ## Test
 
